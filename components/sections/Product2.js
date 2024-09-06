@@ -15,7 +15,7 @@ export default function Product2() {
                     <div className="row">
                         <div className="col-lg-4 col-md-4">
                             <div className="tpsection mb-40">
-                                <h4 className="tpsection__title">Popular Products</h4>
+                                <h4 className="tpsection__title">Popular Services</h4>
                             </div>
                         </div>
                         <div className="col-lg-4 col-md-6">
