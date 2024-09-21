@@ -1,0 +1,22 @@
+.custom-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.tpcategory {
+    flex: 0 0 calc(25% - 20px); /* 25% width minus some margin */
+    margin-bottom: 20px; /* Adjust the spacing between items */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better visibility */
+    padding: 10px; /* Optional: padding for content */
+    border: 1px solid #e0e0e0; /* Optional: border around the category */
+    border-radius: 5px; /* Optional: rounded corners */
+}
+
+.tpcategory__icon {
+    text-align: center; /* Center the icon */
+}
+
+.tpcategory__title {
+    text-align: center; /* Center the title */
+}

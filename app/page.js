@@ -18,8 +18,8 @@ export default function Home() {
                 <LongTermCategory/>
                 <EmergencyCareCategory/>
                 <Product1/>
-                <DealProduct1/>
-                <Shop/>
+                {/*<DealProduct1/>*/}
+                {/*<Shop/>*/}
             </Layout>
         </>
     )

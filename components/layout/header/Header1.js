@@ -14,18 +14,18 @@ export default function Header1({scroll, isMobileMenu, handleMobileMenu, isCartS
     return (
         <>
             <header>
-                <div className="header-top space-bg">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-12">
-                                <div className="header-welcome-text text-start ">
-                                    <span>Welcome to our international shop! Enjoy free shipping on orders $100  up.</span>
-                                    <Link href="/shop">Shop Now <i className="fal fa-long-arrow-right"/> </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {/*<div className="header-top space-bg">*/}
+                {/*    <div className="container">*/}
+                {/*        <div className="row">*/}
+                {/*            <div className="col-12">*/}
+                {/*                <div className="header-welcome-text text-start ">*/}
+                {/*                    <span>Welcome to our international shop! Enjoy free shipping on orders $100  up.</span>*/}
+                {/*                    <Link href="/shop">Shop Now <i className="fal fa-long-arrow-right"/> </Link>*/}
+                {/*                </div>*/}
+                {/*            </div>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*</div>*/}
                 <div className="logo-area mt-30 d-none d-xl-block">
                     <div className="container">
                         <div className="row align-items-center">

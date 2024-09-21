@@ -95,22 +95,22 @@ export default function HeaderSticky({ scroll, isCartSidebar, handleCartSidebar 
                                         <i className="fal fa-shopping-cart" />
                                         <CartShow />
                                     </button>
-                                    <Link href="/sign-in"><i className="fal fa-user" /></Link>
-                                    <Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">
-                                        <i className="fal fa-heart" />
-                                        <WishListShow />
-                                    </Link>
+                                    {/*<Link href="/sign-in"><i className="fal fa-user" /></Link>*/}
+                                    {/*<Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">*/}
+                                    {/*    <i className="fal fa-heart" />*/}
+                                    {/*    <WishListShow />*/}
+                                    {/*</Link>*/}
                                 </div>
-                                <div className="header-meta__search-5 ml-25">
-                                    <div className="header-search-bar-5">
-                                        <form action="#">
-                                            <div className="search-info-5 p-relative">
-                                                <button className="header-search-icon-5"><i className="fal fa-search" /></button>
-                                                <input type="text" placeholder="Search products..." />
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
+                                {/*<div className="header-meta__search-5 ml-25">*/}
+                                {/*    <div className="header-search-bar-5">*/}
+                                {/*        <form action="#">*/}
+                                {/*            <div className="search-info-5 p-relative">*/}
+                                {/*                <button className="header-search-icon-5"><i className="fal fa-search" /></button>*/}
+                                {/*                <input type="text" placeholder="Search products..." />*/}
+                                {/*            </div>*/}
+                                {/*        </form>*/}
+                                {/*    </div>*/}
+                                {/*</div>*/}
                             </div>
                         </div>
                     </div>
