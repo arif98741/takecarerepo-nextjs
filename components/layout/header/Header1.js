@@ -2,13 +2,13 @@
 import CartShow from "@/components/elements/CartShow"
 import WishListShow from "@/components/elements/WishListShow"
 import Link from "next/link"
-import { useState } from "react"
+import {useState} from "react"
 import HeaderMobSticky from "../HeaderMobSticky"
 import HeaderSticky from "../HeaderSticky"
 import HeaderTabSticky from "../HeaderTabSticky"
 
 
-export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCartSidebar, handleCartSidebar }) {
+export default function Header1({scroll, isMobileMenu, handleMobileMenu, isCartSidebar, handleCartSidebar}) {
     const [isToggled, setToggled] = useState(true)
     const handleToggle = () => setToggled(!isToggled)
     return (
@@ -20,7 +20,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                             <div className="col-12">
                                 <div className="header-welcome-text text-start ">
                                     <span>Welcome to our international shop! Enjoy free shipping on orders $100  up.</span>
-                                    <Link href="/shop">Shop Now <i className="fal fa-long-arrow-right" /> </Link>
+                                    <Link href="/shop">Shop Now <i className="fal fa-long-arrow-right"/> </Link>
                                 </div>
                             </div>
                         </div>
@@ -31,7 +31,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                         <div className="row align-items-center">
                             <div className="col-xl-2 col-lg-3">
                                 <div className="logo">
-                                    <Link href="/"><img src="/assets/img/logo/logo.png" alt="logo" /></Link>
+                                    <Link href="/"><img src="/assets/img/logo/logo.png" alt="logo"/></Link>
                                 </div>
                             </div>
                             <div className="col-xl-10 col-lg-9">
@@ -39,50 +39,25 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                                     <div className="header-search-bar">
                                         <form action="#">
                                             <div className="search-info p-relative">
-                                                <button className="header-search-icon"><i className="fal fa-search" /></button>
-                                                <input type="text" placeholder="Search products..." />
+                                                <button className="header-search-icon"><i className="fal fa-search"/>
+                                                </button>
+                                                <input type="text" placeholder="Search services..."/>
                                             </div>
                                         </form>
                                     </div>
                                     <div className="header-meta header-brand d-flex align-items-center">
-                                        <div className="header-meta__lang">
-                                            <ul>
-                                                <li>
-                                                    <Link href="#">
-                                                        <img src="/assets/img/icon/lang-flag.png" alt="flag" />English
-                                                        <span><i className="fal fa-angle-down" /></span>
-                                                    </Link>
-                                                    <ul className="header-meta__lang-submenu">
-                                                        <li>
-                                                            <Link href="#">Arabic</Link>
-                                                        </li>
-                                                        <li>
-                                                            <Link href="#">Spanish</Link>
-                                                        </li>
-                                                        <li>
-                                                            <Link href="#">Mandarin</Link>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div className="header-meta__value mr-15">
-                                            <select>
-                                                <option>USD</option>
-                                                <option>YEAN</option>
-                                                <option>EURO</option>
-                                            </select>
-                                        </div>
+
                                         <div className="header-meta__social d-flex align-items-center ml-25">
-                                            <button className="header-cart p-relative tp-cart-toggle" onClick={handleCartSidebar}>
-                                                <i className="fal fa-shopping-cart" />
-                                                <CartShow />
+                                            <button className="header-cart p-relative tp-cart-toggle"
+                                                    onClick={handleCartSidebar}>
+                                                <i className="fal fa-shopping-cart"/>
+                                                <CartShow/>
                                             </button>
-                                            <Link href="/sign-in"><i className="fal fa-user" /></Link>
-                                            <Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">
-                                                <i className="fal fa-heart" />
-                                                <WishListShow />
-                                            </Link>
+                                            <Link href="/sign-in"><i className="fal fa-user"/></Link>
+                                            {/*<Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">*/}
+                                            {/*<i className="fal fa-heart" />*/}
+                                            {/*<WishListShow />*/}
+                                            {/*</Link>*/}
                                         </div>
                                     </div>
                                 </div>
@@ -94,39 +69,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                     <div className="for-megamenu p-relative">
                         <div className="container">
                             <div className="row align-items-center">
-                                <div className="col-xl-2 col-lg-3">
-                                    <div className="cat-menu__category p-relative">
-                                        <a className="tp-cat-toggle" onClick={handleToggle} role="button"><i className="fal fa-bars" />Categories</a>
-                                        <div className="category-menu category-menu-off" style={{ display: `${isToggled ? "block" : "none"}` }}>
-                                            <ul className="cat-menu__list">
-                                                <li><Link href="/shop"><i className="fal fa-user" /> Candles</Link></li>
-                                                <li className="menu-item-has-children"><Link href="/shop"><i className="fal fa-flower-tulip" /> Handmade</Link>
-                                                    <ul className="submenu">
-                                                        <li><Link href="/shop-2">Chair</Link></li>
-                                                        <li><Link href="/shop-2">Table</Link></li>
-                                                        <li><Link href="/shop">Wooden</Link></li>
-                                                        <li><Link href="/shop">furniture</Link></li>
-                                                        <li><Link href="/shop">Clock</Link></li>
-                                                        <li><Link href="/shop">Gifts</Link></li>
-                                                        <li><Link href="/shop">Crafts</Link></li>
-                                                    </ul>
-                                                </li>
-                                                <li><Link href="/shop"><i className="fal fa-shoe-prints" /> Gift Sets</Link></li>
-                                                <li><Link href="/shop"><i className="fal fa-smile" /> Plastic Gifts</Link></li>
-                                                <li><Link href="/shop"><i className="fal fa-futbol" /> Handy Cream</Link></li>
-                                                <li><Link href="/shop"><i className="fal fa-crown" /> Cosmetics</Link></li>
-                                                <li><Link href="/shop"><i className="fal fa-gift" /> Silk Accessories</Link></li>
-                                            </ul>
-                                            <div className="daily-offer">
-                                                <ul>
-                                                    <li><Link href="/shop">Value of the Day</Link></li>
-                                                    <li><Link href="/shop">Top 100 Offers</Link></li>
-                                                    <li><Link href="/shop">New Arrivals</Link></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
                                 <div className="col-xl-7 col-lg-6">
                                     <div className="main-menu">
                                         <nav id="mobile-menu">
@@ -165,8 +108,10 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                                                                 <li><Link href="/shop">Shop filters v1</Link></li>
                                                                 <li><Link href="/shop-2">Shop filters v2</Link></li>
                                                                 <li><Link href="/shop-details">Shop sidebar</Link></li>
-                                                                <li><Link href="/shop-details-2">Shop Right sidebar</Link></li>
-                                                                <li><Link href="/shop-location">Shop List view</Link></li>
+                                                                <li><Link href="/shop-details-2">Shop Right
+                                                                    sidebar</Link></li>
+                                                                <li><Link href="/shop-location">Shop List view</Link>
+                                                                </li>
                                                             </ul>
                                                         </li>
                                                         <li>
@@ -208,20 +153,10 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                                             <li>
                                                 <div className="menu-contact__item">
                                                     <div className="menu-contact__icon">
-                                                        <i className="fal fa-phone" />
+                                                        <i className="fal fa-phone"/>
                                                     </div>
                                                     <div className="menu-contact__info">
-                                                        <Link href="/tel:0123456">908. 408. 501. 89</Link>
-                                                    </div>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div className="menu-contact__item">
-                                                    <div className="menu-contact__icon">
-                                                        <i className="fal fa-map-marker-alt" />
-                                                    </div>
-                                                    <div className="menu-contact__info">
-                                                        <Link href="/shop-location">Find Store</Link>
+                                                        <Link href="/tel:+8801827370397">+8801827370397</Link>
                                                     </div>
                                                 </div>
                                             </li>
@@ -233,9 +168,11 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isCart
                     </div>
                 </div>
             </header>
-            <HeaderSticky scroll={scroll} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
-            <HeaderTabSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
-            <HeaderMobSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
+            <HeaderSticky scroll={scroll} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
+            <HeaderTabSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu}
+                             isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
+            <HeaderMobSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu}
+                             isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
         </>
     )
 }
