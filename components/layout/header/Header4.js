@@ -1,85 +1,83 @@
+'use client'
 import CartShow from "@/components/elements/CartShow"
+import WishListShow from "@/components/elements/WishListShow"
 import Link from "next/link"
+import {useState} from "react"
 import HeaderMobSticky from "../HeaderMobSticky"
 import HeaderSticky from "../HeaderSticky"
 import HeaderTabSticky from "../HeaderTabSticky"
 
-export default function Header4({ scroll, isMobileMenu, handleMobileMenu, isCartSidebar, handleCartSidebar }) {
+
+export default function Header1({scroll, isMobileMenu, handleMobileMenu, isCartSidebar, handleCartSidebar}) {
+    const [isToggled, setToggled] = useState(true)
+    const handleToggle = () => setToggled(!isToggled)
     return (
         <>
-            <header className="platinam-light">
-                <div className="header-top platinam-bg platinam-header-top">
+            <header>
+                {/*<div className="header-top space-bg">*/}
+                {/*    <div className="container">*/}
+                {/*        <div className="row">*/}
+                {/*            <div className="col-12">*/}
+                {/*                <div className="header-welcome-text text-start ">*/}
+                {/*                    <span>Welcome to our international shop! Enjoy free shipping on orders $100  up.</span>*/}
+                {/*                    <Link href="/shop">Shop Now <i className="fal fa-long-arrow-right"/> </Link>*/}
+                {/*                </div>*/}
+                {/*            </div>*/}
+                {/*        </div>*/}
+                {/*    </div>*/}
+                {/*</div>*/}
+                <div className="logo-area mt-30 d-none d-xl-block">
                     <div className="container">
                         <div className="row align-items-center">
-                            <div className="col-lg-6 col-md-6 col-sm-6">
-                                <div className="header-welcome-text">
-                                    <span>Free shipping on all U.S orders</span>
-                                    <b>$50+</b>
+                            <div className="col-xl-2 col-lg-3">
+                                <div className="logo">
+                                    <Link href="/"><img src="/assets/img/logo/logo.png" alt="logo"/></Link>
                                 </div>
                             </div>
-                            <div className="col-lg-6 col-md-6 col-sm-6 d-none d-sm-block">
-                                <div className="headertoplag d-flex align-items-center justify-content-end">
-                                    <div className="menu-top-social">
-                                        <Link href="#">Fb.</Link>
-                                        <Link href="#">Tw.</Link>
-                                        <Link href="#">Be.</Link>
-                                        <Link href="#">Yu.</Link>
-                                        <Link href="#">Ln.</Link>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div className="mainmenuarea platinam-menuarea mt-30 d-none d-xl-block">
-                    <div className="container">
-                        <div className="row align-items-center">
-                            <div className="col-lg-5">
-                                <div className="mainmenu d-flex align-items-center">
-                                    <div className="mainmenu__search">
+                            <div className="col-xl-10 col-lg-9">
+                                <div className="header-meta-info d-flex align-items-center justify-content-between">
+                                    <div className="header-search-bar">
                                         <form action="#">
-                                            <div className="mainmenu__search-bar p-relative">
-                                                <button className="mainmenu__search-icon"><i className="fal fa-search" /></button>
-                                                <input type="text" placeholder="Search products..." />
+                                            <div className="search-info p-relative">
+                                                <button className="header-search-icon"><i className="fal fa-search"/>
+                                                </button>
+                                                <input type="text" placeholder="Search services..."/>
                                             </div>
                                         </form>
                                     </div>
-                                </div>
-                            </div>
-                            <div className="col-lg-2">
-                                <div className="mainmenu__main text-center">
-                                    <div className="main-logo">
-                                        <Link href="/"><img src="/assets/img/logo/logo.png" alt="logo" /></Link>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="col-xl-5 col-lg-5">
-                                <div className="header-meta d-flex align-items-center justify-content-end ml-25">
-                                    <div className="header-meta__social d-flex align-items-center">
-                                        <button className="header-cart p-relative tp-cart-toggle" onClick={handleCartSidebar}>
-                                            <i className="fal fa-shopping-cart" />
-                                            <CartShow />
-                                        </button>
-                                        <Link href="/sign-in"><i className="fal fa-user" /></Link>
-                                        <Link href="/wishlist"><i className="fal fa-heart" /></Link>
+                                    <div className="header-meta header-brand d-flex align-items-center">
+
+                                        <div className="header-meta__social d-flex align-items-center ml-25">
+                                            <button className="header-cart p-relative tp-cart-toggle"
+                                                    onClick={handleCartSidebar}>
+                                                <i className="fal fa-shopping-cart"/>
+                                                <CartShow/>
+                                            </button>
+                                            <Link href="/sign-in"><i className="fal fa-user"/></Link>
+                                            {/*<Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">*/}
+                                            {/*<i className="fal fa-heart" />*/}
+                                            {/*<WishListShow />*/}
+                                            {/*</Link>*/}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div className="main-menu-area mt-15 d-none d-xl-block">
-                    <div className="container">
-                        <div className="row justify-content-center">
-                            <div className="col-xl-6">
-                                <div className="menu-area-4">
+                <div className="main-menu-area mt-20 d-none d-xl-block">
+                    <div className="for-megamenu p-relative">
+                        <div className="container">
+                            <div className="row align-items-center">
+
+                                <div className="col-xl-7 col-lg-6">
                                     <div className="main-menu">
                                         <nav id="mobile-menu">
                                             <ul>
                                                 <li className="has-dropdown">
                                                     <Link href="/">Home</Link>
                                                     <ul className="submenu">
-                                                        <li><Link href="/">Wooden  Home</Link></li>
+                                                        <li><Link href="/">Wooden Home</Link></li>
                                                         <li><Link href="/index-2">Fashion Home</Link></li>
                                                         <li><Link href="/index-3">Furniture Home</Link></li>
                                                         <li><Link href="/index-4">Cosmetics Home</Link></li>
@@ -110,8 +108,10 @@ export default function Header4({ scroll, isMobileMenu, handleMobileMenu, isCart
                                                                 <li><Link href="/shop">Shop filters v1</Link></li>
                                                                 <li><Link href="/shop-2">Shop filters v2</Link></li>
                                                                 <li><Link href="/shop-details">Shop sidebar</Link></li>
-                                                                <li><Link href="/shop-details-2">Shop Right sidebar</Link></li>
-                                                                <li><Link href="/shop-location">Shop List view</Link></li>
+                                                                <li><Link href="/shop-details-2">Shop Right
+                                                                    sidebar</Link></li>
+                                                                <li><Link href="/shop-location">Shop List view</Link>
+                                                                </li>
                                                             </ul>
                                                         </li>
                                                         <li>
@@ -147,15 +147,32 @@ export default function Header4({ scroll, isMobileMenu, handleMobileMenu, isCart
                                         </nav>
                                     </div>
                                 </div>
+                                <div className="col-xl-3 col-lg-3">
+                                    <div className="menu-contact">
+                                        <ul>
+                                            <li>
+                                                <div className="menu-contact__item">
+                                                    <div className="menu-contact__icon">
+                                                        <i className="fal fa-phone"/>
+                                                    </div>
+                                                    <div className="menu-contact__info">
+                                                        <Link href="/tel:+8801827370397">+8801827370397</Link>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </header>
-
-            <HeaderSticky scroll={scroll} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
-            <HeaderTabSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
-            <HeaderMobSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar} />
+            <HeaderSticky scroll={scroll} isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
+            <HeaderTabSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu}
+                             isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
+            <HeaderMobSticky scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu}
+                             isCartSidebar={isCartSidebar} handleCartSidebar={handleCartSidebar}/>
         </>
     )
 }
