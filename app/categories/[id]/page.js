@@ -1,18 +1,30 @@
 'use client'
 import Layout from "@/components/layout/Layout"
 import { useEffect, useState } from "react"
+import { addCart } from "@/features/shopSlice";
+import { useDispatch } from "react-redux";
 
 export default function ShopByCategory({ params }) {
-    const [activeIndex, setActiveIndex] = useState(2)
-    const [categoryData, setCategoryData] = useState(null)
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState(null)
+    const [activeIndex, setActiveIndex] = useState(2);
+    const [categoryData, setCategoryData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [addedItems, setAddedItems] = useState([]); // To keep track of items added to the cart
 
-    const { id } = params // Destructuring dynamic route param
+    const { id } = params; // Destructuring dynamic route param
+    const dispatch = useDispatch();
+
+    // Function to add the item to the cart
+    const addToCart = (serviceId) => {
+        const item = categoryData?.services?.find((item) => item.id === serviceId);
+        console.log(item);
+        dispatch(addCart({ product: item }));
+        setAddedItems((prevAddedItems) => [...prevAddedItems, serviceId]); // Add item ID to the addedItems list
+    };
 
     const handleOnClick = (index) => {
-        setActiveIndex(index)
-    }
+        setActiveIndex(index);
+    };
 
     // Fetch data from the API
     useEffect(() => {
@@ -24,26 +36,26 @@ export default function ShopByCategory({ params }) {
 
     const fetchCategoryData = async (categoryId) => {
         try {
-            const response = await fetch(`https://api.takecare.ltd/api/v1/categories/${categoryId}`)
-            const result = await response.json()
+            const response = await fetch(`https://api.takecare.ltd/api/v1/categories/${categoryId}`);
+            const result = await response.json();
 
             if (result.success) {
-                setCategoryData(result.data)
+                setCategoryData(result.data);
             } else {
-                setError('Failed to fetch category data')
+                setError('Failed to fetch category data');
             }
         } catch (err) {
-            setError('Error fetching data from the API')
+            setError('Error fetching data from the API');
         } finally {
-            setLoading(false)
+            setLoading(false);
         }
-    }
+    };
 
     // If data is still loading, show a loading message
-    if (loading) return <div>Loading...</div>
+    if (loading) return <div>Loading...</div>;
 
     // If there was an error fetching data
-    if (error) return <div>{error}</div>
+    if (error) return <div>{error}</div>;
 
     return (
         <>
@@ -53,12 +65,18 @@ export default function ShopByCategory({ params }) {
                         <div className="row">
                             <div className="col-lg-12 col-md-12">
                                 <div className="product-sidebar__product-item">
-                                    {/*<h2>Category: {categoryData?.category_name}</h2>*/}
                                     <div className="row">
                                         {categoryData?.services && categoryData.services.length > 0 ? (
                                             categoryData.services.map(service => (
                                                 <div key={service.id} className="col-md-6 col-lg-4 mb-3">
-                                                    <div className="card" style={{ maxWidth: '250px', height: '350px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
+                                                    <div className="card" style={{
+                                                        maxWidth: '250px',
+                                                        height: '350px',
+                                                        margin: '0 auto',
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        justifyContent: 'space-between'
+                                                    }}>
                                                         <img
                                                             src={`https://api.takecare.ltd/${service.service_image_thumbnail}`}
                                                             className="card-img-top"
@@ -66,7 +84,9 @@ export default function ShopByCategory({ params }) {
                                                             style={{ height: '150px', objectFit: 'cover' }}
                                                         />
                                                         <div className="card-body" style={{ padding: '10px', flexGrow: '1' }}>
-                                                            <h6 className="card-title" style={{ fontSize: '14px' }}>{service.service_name}</h6>
+                                                            <h6 className="card-title" style={{ fontSize: '14px' }}>
+                                                                {service.service_name}
+                                                            </h6>
                                                             <p className="card-text" style={{
                                                                 fontSize: '12px',
                                                                 overflow: 'hidden',
@@ -80,6 +100,45 @@ export default function ShopByCategory({ params }) {
                                                             <p className="card-text" style={{ fontWeight: 'bold', fontSize: '12px' }}>
                                                                 Price: {service.price} BDT
                                                             </p>
+                                                        </div>
+                                                        <div style={{ padding: '10px' }}>
+                                                            {/* Conditionally render the button if the item is not yet added */}
+                                                            {!addedItems.includes(service.id) ? (
+                                                                <button
+                                                                    className="btn btn-add-to-cart"
+                                                                    style={{
+                                                                        fontSize: '10px', /* Smaller font size */
+                                                                        width: '100%',
+                                                                        backgroundColor: '#28a745',
+                                                                        color: 'white',
+                                                                        borderRadius: '15px', /* Smaller border radius */
+                                                                        border: 'none',
+                                                                        fontWeight: 'bold',
+                                                                        padding: '5px 10px', /* Reduced padding */
+                                                                        transition: 'background-color 0.3s ease, box-shadow 0.3s ease'
+                                                                    }}
+                                                                    onClick={() => addToCart(service.id)}
+                                                                >
+                                                                    Add to Cart
+                                                                </button>
+                                                            ) : (
+                                                                <button
+                                                                    className="btn btn-added"
+                                                                    style={{
+                                                                        fontSize: '10px',
+                                                                        width: '100%',
+                                                                        backgroundColor: '#6c757d',
+                                                                        color: 'white',
+                                                                        borderRadius: '15px',
+                                                                        border: 'none',
+                                                                        fontWeight: 'bold',
+                                                                        padding: '5px 10px'
+                                                                    }}
+                                                                    disabled
+                                                                >
+                                                                    Added to Cart
+                                                                </button>
+                                                            )}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -95,5 +154,5 @@ export default function ShopByCategory({ params }) {
                 </div>
             </Layout>
         </>
-    )
+    );
 }

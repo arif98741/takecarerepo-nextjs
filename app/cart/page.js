@@ -2,14 +2,23 @@
 import CartItems from "@/components/elements/CartItems"
 import Layout from "@/components/layout/Layout"
 import Link from "next/link"
-import { useSelector } from "react-redux"
+import {useDispatch, useSelector} from "react-redux"
+import {deleteCart} from "@/features/shopSlice";
+
 export default function Cart() {
     const { cart } = useSelector((state) => state.shop) || {}
-    let total = 0
+    let total = 0;
+    const dispatch = useDispatch(); // Initialize useDispatch
+
+    // Correct price calculation
     cart?.forEach((item) => {
-        const price = item.qty * item.price?.max
-        total = total + price
-    })
+        const price = item.qty * item.price; // Use item.price directly
+        total += price; // Accumulate total
+    });
+    const deleteCartHandler = (id) => {
+        dispatch(deleteCart(id))
+    };
+
     return (
         <>
             <Layout headerStyle={3} footerStyle={1} breadcrumbTitle="Cart">
@@ -21,41 +30,66 @@ export default function Cart() {
                                     <div className="table-content table-responsive">
                                         <table className="table">
                                             <thead>
-                                                <tr>
-                                                    <th className="product-thumbnail">Images</th>
-                                                    <th className="cart-product-name">Courses</th>
-                                                    <th className="product-price">Unit Price</th>
-                                                    <th className="product-quantity">Quantity</th>
-                                                    <th className="product-subtotal">Total</th>
-                                                    <th className="product-remove">Remove</th>
-                                                </tr>
+                                            <tr>
+                                                <th className="product-thumbnail">Images</th>
+                                                <th className="cart-product-name">Service Name</th>
+                                                <th className="product-price">Unit Price</th>
+                                                <th className="product-quantity">Quantity</th>
+                                                <th className="product-subtotal">Total</th>
+                                                <th className="product-remove">Remove</th>
+                                            </tr>
                                             </thead>
                                             <tbody>
-                                                <CartItems />
+                                            {cart?.map((item) => (
+                                                <tr key={item.id}>
+                                                    <td className="product-thumbnail">
+                                                        <img
+                                                            src={`https://api.takecare.ltd/${item.service_image_thumbnail}`}
+                                                            alt={item.service_name} style={{width: '100px'}}/>
+
+                                                    </td>
+                                                    <td className="cart-product-name">
+                                                        <Link href="/shop-details">{item.service_name}</Link>
+                                                    </td>
+                                                    <td className="product-price">
+                                                        Tk. {item.price.toFixed(2)}
+                                                    </td>
+                                                    <td className="product-quantity">
+                                                        <span>{item.qty}</span>
+                                                    </td>
+                                                    <td className="product-subtotal">
+                                                        Tk. { (item.price * item.qty).toFixed(2) }
+                                                    </td>
+                                                    <td className="product-remove">
+                                                        <button type="button" onClick={() => deleteCartHandler(item.id)}>
+                                                            <i className="far fa-times-circle" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            ))}
                                             </tbody>
                                         </table>
                                     </div>
-                                    <div className="row">
-                                        <div className="col-12">
-                                            <div className="coupon-all">
-                                                <div className="coupon">
-                                                    <input id="coupon_code" className="input-text" name="coupon_code" placeholder="Coupon code" type="text" />
-                                                    <button className="tp-btn tp-color-btn banner-animation" name="apply_coupon" type="submit">Apply
-                                                        Coupon</button>
-                                                </div>
-                                                <div className="coupon2">
-                                                    <button className="tp-btn tp-color-btn banner-animation" name="update_cart" type="submit">Update cart</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    {/*<div className="row">*/}
+                                    {/*    <div className="col-12">*/}
+                                    {/*        <div className="coupon-all">*/}
+                                    {/*            <div className="coupon">*/}
+                                    {/*                <input id="coupon_code" className="input-text" name="coupon_code" placeholder="Coupon code" type="text" />*/}
+                                    {/*                <button className="tp-btn tp-color-btn banner-animation" name="apply_coupon" type="submit">Apply Coupon</button>*/}
+                                    {/*            </div>*/}
+                                    {/*            <div className="coupon2">*/}
+                                    {/*                <button className="tp-btn tp-color-btn banner-animation" name="update_cart" type="submit">Update cart</button>*/}
+                                    {/*            </div>*/}
+                                    {/*        </div>*/}
+                                    {/*    </div>*/}
+                                    {/*</div>*/}
                                     <div className="row justify-content-end">
                                         <div className="col-md-5 ">
                                             <div className="cart-page-total">
                                                 <h2>Cart totals</h2>
                                                 <ul className="mb-20">
-                                                    <li>Subtotal <span>${total.toFixed(2)}</span></li>
-                                                    <li>Total <span>${total.toFixed(2)}</span></li>
+                                                    <li>Subtotal <span>Tk. {total.toFixed(2)}</span></li>
+                                                    <li>Total <span>Tk. {total.toFixed(2)}</span></li>
                                                 </ul>
                                                 <Link href="/checkout" className="tp-btn tp-color-btn banner-animation">Proceed to Checkout</Link>
                                             </div>
@@ -66,7 +100,6 @@ export default function Cart() {
                         </div>
                     </div>
                 </section>
-
             </Layout>
         </>
     )

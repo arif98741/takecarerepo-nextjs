@@ -8,17 +8,18 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
 
     const dispatch = useDispatch()
 
-    // delete cart item
+    // Delete cart item handler
     const deleteCartHandler = (id) => {
         dispatch(deleteCart(id))
     }
 
-    // qty handler
+    // Subtotal and quantity handler
     let total = 0;
     cart?.forEach((item) => {
-        const price = item.qty * item.price?.max;
+        const price = item.qty * item.price; // Use item.price directly
         total = total + price;
     });
+
     return (
         <>
             <div className={`tpcartinfo tp-cart-info-area p-relative ${isCartSidebar ? "tp-sidebar-opened" : ""}`}>
@@ -32,17 +33,20 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                                     <li key={i}>
                                         <div className="tpcart__item">
                                             <div className="tpcart__img">
-                                                <img src={`/assets/img/product/${item.imgf}`} alt="" />
+                                                {/* Updated image path */}
+                                                <img src={`https://api.takecare.ltd/${item.service_image_thumbnail}`} alt={item.service_name} />
                                                 <div className="tpcart__del" onClick={() => deleteCartHandler(item?.id)}>
                                                     <Link href="#"><i className="far fa-times-circle" /></Link>
                                                 </div>
                                             </div>
                                             <div className="tpcart__content">
-                                                <span className="tpcart__content-title"><Link href="/shop-details">{item.title}</Link>
+                                                {/* Updated title field */}
+                                                <span className="tpcart__content-title"><Link href="/shop-details">{item.service_name}</Link>
                                                 </span>
                                                 <div className="tpcart__cart-price">
                                                     <span className="quantity">{item?.qty} x </span>
-                                                    <span className="new-price">$ {item?.price.max}</span>
+                                                    {/* Updated price field */}
+                                                    <span className="new-price">BDT {item?.price}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -53,7 +57,7 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                         <div className="tpcart__checkout">
                             <div className="tpcart__total-price d-flex justify-content-between align-items-center">
                                 <span> Subtotal:</span>
-                                <span className="heilight-price"> ${total.toFixed(2)}</span>
+                                <span className="heilight-price">BDT {total.toFixed(2)}</span>
                             </div>
                             <div className="tpcart__checkout-btn">
                                 <Link className="tpcart-btn mb-10" href="/cart">View Cart</Link>
