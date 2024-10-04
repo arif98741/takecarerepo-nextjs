@@ -4,6 +4,8 @@ import Link from "next/link"
 import { useState } from "react"
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import {reloadCart, removeCart} from "@/features/shopSlice";
+import {toast} from "react-toastify";
 
 export default function Checkout() {
     const [isLoginToggle, setLoginToggle] = useState(false)
@@ -28,6 +30,7 @@ export default function Checkout() {
         total += price; // Accumulate total
     });
 
+    const [loading, setLoading] = useState(false);
     // Form states
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -43,6 +46,7 @@ export default function Checkout() {
     // Handle order submission
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true); // Start loader
 
         const services = cart.map(item => item.id); // Array of service IDs
         const bookingAddress = `${address}, ${apartment}, ${city}, ${state}, ${postcode}`;
@@ -60,8 +64,26 @@ export default function Checkout() {
         try {
             const response = await axios.post('https://cors-proxy.fringe.zone/https://api.takecare.ltd/api/v1/web-orders', payload);
             console.log("Order submitted successfully:", response.data);
+            dispatch(removeCart())
+            setFirstName("");
+            setLastName("");
+            setPhone("");
+            setEmail("");
+            setInstruction("");
+            setAddress("");
+            setApartment("");
+            setCity("");
+            setState("");
+            setPostcode("");
+            toast.success("Order placed successfully! Our team will contact you.", {
+                autoClose: 5000, // Increase the time to 5 seconds
+            });
         } catch (error) {
+            toast.error("We couldn't place your order");
             console.error("Error submitting the order:", error);
+        }
+        finally {
+            setLoading(false);
         }
     };
 
@@ -256,7 +278,7 @@ export default function Checkout() {
                                                                 {item.name} <strong className="product-quantity">{item.service_name} × {item.qty}</strong>
                                                             </td>
                                                             <td className="product-total">
-                                                                <span className="amount">${(item.qty * item.price).toFixed(2)}</span>
+                                                                <span className="amount">TK. {(item.qty * item.price).toFixed(2)}</span>
                                                             </td>
                                                         </tr>
                                                     ))}
@@ -264,13 +286,31 @@ export default function Checkout() {
                                                     <tfoot>
                                                     <tr className="order-total">
                                                         <th>Total</th>
-                                                        <td><strong><span className="amount">${total.toFixed(2)}</span></strong></td>
+                                                        <td><strong><span className="amount">TK. {total.toFixed(2)}</span></strong></td>
                                                     </tr>
                                                     </tfoot>
                                                 </table>
                                             </div>
                                             <div className="payment-method">
-                                                <button className="tp-btn tp-color-btn" type="submit">Place Order</button>
+                                                <div>
+                                                    {loading ? (
+                                                        <div className="loader">Loading...</div> // Replace with your loader component or style
+                                                    ) : (
+                                                        <button
+                                                            className="tp-btn tp-color-btn"
+                                                            type="submit"
+                                                            disabled={total === 0}
+                                                            style={{
+                                                                backgroundColor: total === 0 ? '#ccc' : '#28a745',
+                                                                color: total === 0 ? '#666' : '#fff',
+                                                                cursor: total === 0 ? 'not-allowed' : 'pointer',
+                                                                opacity: total === 0 ? 0.6 : 1
+                                                            }}
+                                                        >
+                                                            Place Order
+                                                        </button>
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

@@ -44,8 +44,15 @@ export const shopSlice = createSlice({
                 state.cart = cart;
             }
         },
+        removeCart: (state) => {
+            // Clear the cart from Redux state
+            state.cart = [];
+
+            // Clear the cart from local storage
+            localStorage.removeItem("local-cart");
+        }
     },
 });
 
-export const { addCart, deleteCart, addQty, reloadCart } = shopSlice.actions;
+export const { addCart, deleteCart, addQty, reloadCart,removeCart } = shopSlice.actions;
 export default shopSlice.reducer;
