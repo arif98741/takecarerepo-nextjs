@@ -2,7 +2,7 @@
     "name": "start-app-dir",
     "version": "0.1.0",
     "private": true,
-    "author":"alithemes",
+    "author": "alithemes",
     "scripts": {
         "dev": "next dev",
         "build": "next build",
@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@reduxjs/toolkit": "^2.0.1",
+        "axios": "^1.7.7",
         "next": "14.0.1",
         "react": "18.2.0",
         "react-dom": "18.2.0",
@@ -24,5 +25,3 @@
         "wowjs": "^1.1.3"
     }
 }
-
-
