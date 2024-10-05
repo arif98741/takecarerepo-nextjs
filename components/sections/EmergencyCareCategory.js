@@ -28,7 +28,7 @@ export default function EmergencyCareCategory() {
                     <div className="row">
                         <div className="col-md-12">
                             <div className="tpsection mb-40">
-                                <h4 className="tpsection__title">Health Condition <span> Categories <img
+                                <h4 className="tpsection__title">Long Term <span> Categories <img
                                     src="/assets/img/icon/title-shape-01.jpg" alt=""/></span></h4>
                             </div>
                         </div>
@@ -49,7 +49,9 @@ export default function EmergencyCareCategory() {
                                     </div>
                                     <div className="tpcategory__content">
                                         <h5 className="tpcategory__title">
-                                            <Link href={`/shop/${category.id}`}>{category.category_name}</Link>
+                                            <Link href={`/categories/${category.id}`} target="_blank" rel="noopener noreferrer">
+                                                {category.category_name}
+                                            </Link>
                                         </h5>
                                     </div>
                                 </div>

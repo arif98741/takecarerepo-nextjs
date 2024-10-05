@@ -14,8 +14,7 @@ export default function Footer2() {
                                             <Link href="/"><img src="/assets/img/logo/logo-white.png" alt="logo" /></Link>
                                         </div>
                                         <div className="footer-content">
-                                            <p>Elegant pink origami design three <br /> dimensional view and decoration co-exist. <br />
-                                                Great for adding a decorative touch to <br /> any room’s decor.</p>
+                                            <p>Get emergency medical service <br/>at any time anywhere by <br/>nearest medical professional through Take Care.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -95,8 +94,8 @@ export default function Footer2() {
                                             <i className="far fa-phone" />
                                         </div>
                                         <div className="footer-cta__text">
-                                            <Link href="/tel:0123456">980. 029. 666. 99</Link>
-                                            <span>Working 8:00 - 22:00</span>
+                                            <Link href="/tel:+8801827370397">+8801827370397</Link>
+                                            {/*<span>Working 8:00 - 22:00</span>*/}
                                         </div>
                                     </div>
                                 </div>

@@ -16,31 +16,25 @@ export default function Contact() {
                                             <h4 className="tpshop__title mb-25">Get In Touch</h4>
                                             <div className="tpshop__info">
                                                 <ul>
-                                                    <li><i className="fal fa-map-marker-alt" /> <Link href="#">24/26 Strait Bargate, Boston, PE21,  United Kingdom</Link></li>
+                                                    <li><i className="fal fa-map-marker-alt" /> <Link href="#">Plot: 556, Road: 09, Baitul Aman Housing Society, Dhaka 1207, Bangladesh</Link></li>
                                                     <li>
                                                         <i className="fal fa-phone" />
-                                                        <Link href="/tel:0123456789">+098 (905) 786 897 8</Link>
-                                                        <Link href="/tel:0123456789">6 - 146 - 389 - 5748</Link>
+                                                        <Link href="">+8801827370397</Link>
                                                     </li>
-                                                    <li>
-                                                        <i className="fal fa-clock" />
-                                                        <span>Store Hours:</span>
-                                                        <span>10 am - 10 pm EST, 7 days a week</span>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="tpcontact__support">
-                                            <Link href="/tel:0123456">Get Support On Call <i className="fal fa-headphones" /></Link>
-                                            <Link target="_blank" href="https://www.google.com/maps/@36.963672,-119.2249843,7.17z">Get Direction <i className="fal fa-map-marker-alt" /></Link>
+                                            {/*<Link href="/tel:0123456">Get Support On Call <i className="fal fa-headphones" /></Link>*/}
+                                            <Link target="_blank" href="https://maps.app.goo.gl/68Y2rp5DHxSM5PdaA">Get Direction <i className="fal fa-map-marker-alt" /></Link>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-lg-8 col-12">
                                     <div className="tpcontact__form">
                                         <div className="tpcontact__info mb-35">
-                                            <h4 className="tpcontact__title">Make Custom Request</h4>
-                                            <p>Must-have pieces selected every month want style Ideas and Treats?</p>
+                                            <h4 className="tpcontact__title">Contact us today</h4>
                                         </div>
                                         <form action="https://weblearnbd.net/tphtml/ninico/assets/mail.php" id="contact-form" method="POST">
                                             <div className="row">
@@ -71,7 +65,7 @@ export default function Contact() {
                                                 </div>
                                             </div>
                                             <div className="tpcontact__submit">
-                                                <button className="tp-btn tp-color-btn tp-wish-cart">Get A Quote <i className="fal fa-long-arrow-right" /></button>
+                                                <button className="tp-btn tp-color-btn tp-wish-cart">Submit <i className="fal fa-long-arrow-right" /></button>
                                             </div>
                                         </form>
                                         <p className="ajax-response mt-30" />

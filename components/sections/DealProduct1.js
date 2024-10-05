@@ -29,9 +29,8 @@ export default function DealProduct1() {
                                     <div className="tpdealcontact__text mb-30">
                                         <h4 className="tpdealcontact__title mb-10"><Link href="/shop-details">Pro2 Abstract
                                             Folded Pots</Link></h4>
-                                        <p>Elegant pink origami design three-dimensional view and decoration co-exist. Great
-                                            for adding a decorative touch to any room’s decor. Wonderful accent piece for
-                                            coffee tables or side tables.</p>
+                                        <p>Get emergency medical service <br/>at any time anywhere by <br/>nearest medical professional through Take Care.</p>
+
                                     </div>
                                     <div className="tpdealcontact__progress mb-30">
                                         <div className="progress">

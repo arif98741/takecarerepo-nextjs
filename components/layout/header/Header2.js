@@ -39,9 +39,9 @@ export default function Header1({scroll, isMobileMenu, handleMobileMenu, isCartS
                                     <div className="header-search-bar">
                                         <form action="#">
                                             <div className="search-info p-relative">
-                                                <button className="header-search-icon"><i className="fal fa-search"/>
-                                                </button>
-                                                <input type="text" placeholder="Search services..."/>
+                                                {/*<button className="header-search-icon"><i className="fal fa-search"/>*/}
+                                                {/*</button>*/}
+                                                {/*<input type="text" placeholder="Search services..."/>*/}
                                             </div>
                                         </form>
                                     </div>

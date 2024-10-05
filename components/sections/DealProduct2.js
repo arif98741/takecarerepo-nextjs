@@ -27,13 +27,14 @@ export default function DealProduct2() {
                                         <del>$59.00</del>
                                     </div>
                                     <div className="tpdealcontact__text mb-35">
-                                        <h4 className="tpdealcontact__title mb-10"><Link href="/shop-details">Pro2 Abstract Folded Pots</Link></h4>
-                                        <p>Elegant pink origami design three-dimensional view and decoration co-exist.
-                                            Great for adding a decorative touch to any room’s decor.</p>
+                                        <h4 className="tpdealcontact__title mb-10"><Link href="/shop-details">Pro2
+                                            Abstract Folded Pots</Link></h4>
+                                        <p>Get emergency medical service <br/>at any time anywhere by <br/>nearest
+                                            medical professional through Take Care.</p>
                                     </div>
                                     <div className="tpdealcontact__progress tphome3 mb-30">
                                         <div className="progress">
-                                            <div className="progress-bar w-75" role="progressbar" aria-valuenow={75} aria-valuemin={0} aria-valuemax={100} />
+                                        <div className="progress-bar w-75" role="progressbar" aria-valuenow={75} aria-valuemin={0} aria-valuemax={100} />
                                         </div>
                                     </div>
                                     <div className="tpdealcontact__count">

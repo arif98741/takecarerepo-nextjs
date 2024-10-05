@@ -49,7 +49,7 @@ export default function LongTermCategory() {
                                     </div>
                                     <div className="tpcategory__content">
                                         <h5 className="tpcategory__title">
-                                            <Link href={`/shop/${category.id}`}>{category.category_name}</Link>
+                                            <Link target="_blank" href={`/categories/${category.id}`}>{category.category_name}</Link>
                                         </h5>
                                     </div>
                                 </div>
