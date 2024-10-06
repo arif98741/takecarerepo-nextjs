@@ -10,7 +10,7 @@ export default function LongTermCategory() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch("https://api.takecare.ltd/api/v1/categories-by-type?service_type=long");
+                const response = await fetch("https://api.takecare.ltd/api/v1/categories-by-type?service_type=short");
                 const data = await response.json();
                 setCategories(data.data); // Set the fetched categories to the state
             } catch (error) {
@@ -28,7 +28,7 @@ export default function LongTermCategory() {
                     <div className="row">
                         <div className="col-md-12">
                             <div className="tpsection mb-40">
-                                <h4 className="tpsection__title">Health Condition <span> Categories <img
+                                <h4 className="tpsection__title">Long Term <span> Categories <img
                                     src="/assets/img/icon/title-shape-01.jpg" alt=""/></span></h4>
                             </div>
                         </div>
@@ -44,12 +44,14 @@ export default function LongTermCategory() {
                                             src={`https://api.takecare.ltd/${category?.service_image}`}
                                             alt={category.category_name}
                                             className="fn__svg"
-                                            style={{ height: '50px', width: '70px' }}
+                                            style={{ height: '40px', width: '60px' }}
                                         />
                                     </div>
                                     <div className="tpcategory__content">
                                         <h5 className="tpcategory__title">
-                                            <Link target="_blank" href={`/categories/${category.id}`}>{category.category_name}</Link>
+                                            <Link href={`/categories/${category.id}`} target="_blank" rel="noopener noreferrer">
+                                                {category.category_name}
+                                            </Link>
                                         </h5>
                                     </div>
                                 </div>

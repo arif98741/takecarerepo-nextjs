@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import '/public/assets/css/LongTermCategory.css'; // Corrected path to the CSS file
 
-export default function EmergencyCareCategory() {
+export default function HealthConditionCategory() {
     const [categories, setCategories] = useState([]); // State to store categories
 
     // Fetch categories from the API
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch("https://api.takecare.ltd/api/v1/categories-by-type?service_type=short");
+                const response = await fetch("https://api.takecare.ltd/api/v1/categories-by-type?service_type=long");
                 const data = await response.json();
                 setCategories(data.data); // Set the fetched categories to the state
             } catch (error) {
@@ -28,7 +28,7 @@ export default function EmergencyCareCategory() {
                     <div className="row">
                         <div className="col-md-12">
                             <div className="tpsection mb-40">
-                                <h4 className="tpsection__title">Long Term <span> Categories <img
+                                <h4 className="tpsection__title">Health Condition <span> Categories <img
                                     src="/assets/img/icon/title-shape-01.jpg" alt=""/></span></h4>
                             </div>
                         </div>
@@ -44,14 +44,12 @@ export default function EmergencyCareCategory() {
                                             src={`https://api.takecare.ltd/${category?.service_image}`}
                                             alt={category.category_name}
                                             className="fn__svg"
-                                            style={{ height: '40px', width: '60px' }}
+                                            style={{ height: '50px', width: '70px' }}
                                         />
                                     </div>
                                     <div className="tpcategory__content">
                                         <h5 className="tpcategory__title">
-                                            <Link href={`/categories/${category.id}`} target="_blank" rel="noopener noreferrer">
-                                                {category.category_name}
-                                            </Link>
+                                            <Link target="_blank" href={`/categories/${category.id}`}>{category.category_name}</Link>
                                         </h5>
                                     </div>
                                 </div>
