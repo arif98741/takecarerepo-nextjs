@@ -58,7 +58,13 @@ export default function Contact() {
                 message: ''
             });
         } catch (error) {
-            console.error("Error submitting form:", error);
+            setFormData({
+                name: '',
+                email: '',
+                number: '',
+                subject: '',
+                message: ''
+            });
             alert("Failed to send the message. Please try again.");
         }
 
