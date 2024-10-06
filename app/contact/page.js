@@ -1,7 +1,69 @@
+"use client"
+import Layout from "@/components/layout/Layout";
+import Link from "next/link";
+import { useState } from "react";
+import {toast} from "react-toastify";
 
-import Layout from "@/components/layout/Layout"
-import Link from "next/link"
 export default function Contact() {
+    // State to handle form fields
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        number: '',
+        subject: '',
+        message: ''
+    });
+
+    // State to handle submission status
+    const [loading, setLoading] = useState(false);
+
+    // Handle input change
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({
+            ...formData,
+            [name]: value
+        });
+    };
+
+    // Handle form submission with fetch
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true); // Set loading state to true on submit
+
+        try {
+            const response = await fetch("https://cors-proxy.fringe.zone/https://api.takecare.ltd/api/v1/contacts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to submit form");
+            }
+
+            const result = await response.json();
+            console.log(result); // Handle the response (e.g., success message)
+            toast.success("Message successfully sent.", {
+                autoClose: 5000, // Increase the time to 5 seconds
+            });
+            // Clear the form after successful submission
+            setFormData({
+                name: '',
+                email: '',
+                number: '',
+                subject: '',
+                message: ''
+            });
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            alert("Failed to send the message. Please try again.");
+        }
+
+        setLoading(false); // Set loading state back to false after API call
+    };
 
     return (
         <>
@@ -21,12 +83,10 @@ export default function Contact() {
                                                         <i className="fal fa-phone" />
                                                         <Link href="">+8801827370397</Link>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="tpcontact__support">
-                                            {/*<Link href="/tel:0123456">Get Support On Call <i className="fal fa-headphones" /></Link>*/}
                                             <Link target="_blank" href="https://maps.app.goo.gl/68Y2rp5DHxSM5PdaA">Get Direction <i className="fal fa-map-marker-alt" /></Link>
                                         </div>
                                     </div>
@@ -36,36 +96,38 @@ export default function Contact() {
                                         <div className="tpcontact__info mb-35">
                                             <h4 className="tpcontact__title">Contact us today</h4>
                                         </div>
-                                        <form action="https://weblearnbd.net/tphtml/ninico/assets/mail.php" id="contact-form" method="POST">
+                                        <form onSubmit={handleSubmit}>
                                             <div className="row">
                                                 <div className="col-lg-6">
                                                     <div className="tpcontact__input mb-20">
-                                                        <input name="name" type="text" placeholder="Full name" required />
+                                                        <input name="name" type="text" placeholder="Full name" value={formData.name} onChange={handleChange} required />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6">
                                                     <div className="tpcontact__input mb-20">
-                                                        <input name="email" type="email" placeholder="Email address" required />
+                                                        <input name="email" type="email" placeholder="Email address" value={formData.email} onChange={handleChange} required />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6">
                                                     <div className="tpcontact__input mb-20">
-                                                        <input name="number" type="text" placeholder="Phone number" required />
+                                                        <input name="number" type="text" placeholder="Phone number" value={formData.number} onChange={handleChange} required />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-6">
                                                     <div className="tpcontact__input mb-20">
-                                                        <input name="subject" type="text" placeholder="Subject" required />
+                                                        <input name="subject" type="text" placeholder="Subject" value={formData.subject} onChange={handleChange} required />
                                                     </div>
                                                 </div>
                                                 <div className="col-lg-12">
                                                     <div className="tpcontact__input mb-30">
-                                                        <textarea name="message" placeholder="Enter message" required />
+                                                        <textarea name="message" placeholder="Enter message" value={formData.message} onChange={handleChange} required />
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="tpcontact__submit">
-                                                <button className="tp-btn tp-color-btn tp-wish-cart">Submit <i className="fal fa-long-arrow-right" /></button>
+                                                <button className="tp-btn tp-color-btn tp-wish-cart" type="submit" disabled={loading}>
+                                                    {loading ? 'Submitting...' : 'Submit'} <i className="fal fa-long-arrow-right" />
+                                                </button>
                                             </div>
                                         </form>
                                         <p className="ajax-response mt-30" />
@@ -74,16 +136,14 @@ export default function Contact() {
                             </div>
                         </div>
                     </section>
-                    {/* contact-area-end */}
-                    {/* map-area-start */}
+
                     <div className="map-area">
                         <div className="tpshop__location-map">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193313.696093143!2d-74.25983952323838!3d40.794422695521675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sbd!4v1663062642075!5m2!1sen!2sbd" width={600} height={450} style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.3200486838314!2d90.3545774!3d23.771614900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c1fa47914cb1%3A0xf1a9218c5755c484!2sTake%20Care%20Limited!5e0!3m2!1sen!2sca!4v1728088512428!5m2!1sen!2sca" width={600} height={450} style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
                         </div>
                     </div>
                 </div>
-
             </Layout>
         </>
-    )
+    );
 }
