@@ -43,9 +43,10 @@ export default function Slider1() {
     return (
         <>
             <section className="slider-area pb-25">
-                <div className="container">
-                    <div className="row justify-content-xl-end">
-                        <div className="col-xl-9 col-xxl-7 col-lg-9">
+                <div className="container-fluid"> {/* Full-width container */}
+                    <div className="row">
+                        {/* Slider section - take 75% of the width */}
+                        <div className="col-xl-9 col-xxl-9 col-lg-9">
                             <div className="tp-slider-area p-relative">
                                 <div className="swiper-container slider-active">
                                     <Swiper {...swiperOptions}>
@@ -57,17 +58,17 @@ export default function Slider1() {
                                                             <h4 className="tp-slide-item__sub-title">{slider.title}</h4>
                                                             <h3 className="tp-slide-item__title mb-25">
                                                                 {slider.description}
-                                                                {/*<i>*/}
-                                                                {/*    <img src="/assets/img/icon/title-shape-02.jpg" alt=""/>*/}
-                                                                {/*</i>*/}
                                                             </h3>
-                                                            {/*<Link className="tp-slide-item__slide-btn tp-btn" href="/shop">*/}
-                                                            {/*    Shop Now <i className="fal fa-long-arrow-right" />*/}
-                                                            {/*</Link>*/}
                                                         </div>
                                                         <div className="tp-slide-item__img">
-                                                            <img src={`https://api.takecare.ltd/${slider?.slider_image}`} alt="Slider Image"
-                                                                 style={{ width: '750px', height: '400px', objectFit: 'cover' }} // Ensures 300x300 size
+                                                            <img
+                                                                src={`https://api.takecare.ltd/${slider?.slider_image}`}
+                                                                alt="Slider Image"
+                                                                style={{
+                                                                    width: '100%',
+                                                                    height: 'auto',
+                                                                    objectFit: 'cover'
+                                                                }}
                                                             />
                                                         </div>
                                                     </div>
@@ -83,6 +84,8 @@ export default function Slider1() {
                                 <div className="slider-pagination"/>
                             </div>
                         </div>
+
+                        {/* Right-side banner section - takes 25% of the width */}
                         <div className="col-xl-3 col-xxl-3 col-lg-3">
                             <div className="row">
                                 <div className="col-lg-12 col-md-6">
@@ -92,7 +95,8 @@ export default function Slider1() {
                                                 <img src="/assets/img/slider/banner-slider-01.jpg" alt=""/>
                                                 <div className="tpslider-banner__content">
                                                     <span className="tpslider-banner__sub-title">Hand made</span>
-                                                    <h4 className="tpslider-banner__title">New Modern Stylist Crafts</h4>
+                                                    <h4 className="tpslider-banner__title">New Modern Stylist
+                                                        Crafts</h4>
                                                 </div>
                                             </div>
                                         </Link>
@@ -102,7 +106,7 @@ export default function Slider1() {
                                     <div className="tpslider-banner">
                                         <Link href="/shop-details">
                                             <div className="tpslider-banner__img">
-                                                <img src="/assets/img/slider/banner-slider-02.jpg" alt=""/>
+                                            <img src="/assets/img/slider/banner-slider-02.jpg" alt=""/>
                                                 <div className="tpslider-banner__content">
                                                     <span className="tpslider-banner__sub-title">Popular</span>
                                                     <h4 className="tpslider-banner__title">Energy with our newest collection</h4>

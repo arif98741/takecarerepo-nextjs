@@ -97,7 +97,7 @@ export default function Blog1() {
                                         <input type="email" placeholder="Enter email address" />
                                         <span className="tpcta__input-icon"><i className="far fa-envelope" /></span>
                                         <div className="tpcta__btn banner-animation mt-10">
-                                            <button>Subscribe Now <span><i className="far fa-long-arrow-right" /></span></button>
+                                            <button>Contact Us <span><i className="far fa-long-arrow-right" /></span></button>
                                         </div>
                                     </form>
                                 </div>

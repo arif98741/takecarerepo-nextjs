@@ -28,7 +28,7 @@ export default function ComingSoon() {
                                         <form action="#">
                                             <input type="email" placeholder="Email address" />
                                             <span><i className="far fa-envelope" /></span>
-                                            <button>Subscribe Now <i className="far fa-long-arrow-right" /></button>
+                                            <button>Contact Us <i className="far fa-long-arrow-right" /></button>
                                         </form>
                                     </div>
                                 </div>
