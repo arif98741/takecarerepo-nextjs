@@ -68,7 +68,7 @@ export default function ShopByCategory({ params }) {
                                     <div className="row">
                                         {categoryData?.services && categoryData.services.length > 0 ? (
                                             categoryData.services.map(service => (
-                                                <div key={service.id} className="col-md-6 col-lg-4 mb-3">
+                                                <div key={service.id} className="col-md-6 col-lg-3 mb-3">
                                                     <div className="card" style={{
                                                         maxWidth: '250px',
                                                         height: '350px',
