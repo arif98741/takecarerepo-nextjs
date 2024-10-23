@@ -1,4 +1,7 @@
 'use client'
+
+'use strict'
+
 import CartItems from "@/components/elements/CartItems"
 import Layout from "@/components/layout/Layout"
 import Link from "next/link"

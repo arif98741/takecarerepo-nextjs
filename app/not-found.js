@@ -1,3 +1,4 @@
+'use strict';
 
 import Layout from "@/components/layout/Layout"
 import Link from "next/link"

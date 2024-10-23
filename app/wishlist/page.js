@@ -1,4 +1,3 @@
-
 import WishlistItems from "@/components/elements/WishlistItems"
 import Layout from "@/components/layout/Layout"
 export default function Wishlist() {

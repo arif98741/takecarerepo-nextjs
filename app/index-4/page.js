@@ -1,4 +1,4 @@
-
+'use strict';
 import Layout from "@/components/layout/Layout"
 import Banner3 from "@/components/sections/Banner3"
 import Blog3 from "@/components/sections/Blog3"

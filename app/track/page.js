@@ -1,4 +1,4 @@
-
+'use strict';
 import Layout from "@/components/layout/Layout"
 export default function Track() {
 
