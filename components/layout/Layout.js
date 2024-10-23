@@ -25,18 +25,20 @@ export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumb
     const handleCartSidebar = () => setCartSidebar(!isCartSidebar)
 
     useEffect(() => {
-        const WOW = require('wowjs')
-        window.wow = new WOW.WOW({
-            live: false
-        })
-        window.wow.init()
+        if (typeof window !== 'undefined') {
+            const WOW = require('wowjs')
+            window.wow = new WOW.WOW({
+                live: false
+            })
+            window.wow.init()
 
-        document.addEventListener("scroll", () => {
-            const scrollCheck = window.scrollY > 100
-            if (scrollCheck !== scroll) {
-                setScroll(scrollCheck)
-            }
-        })
+            document.addEventListener("scroll", () => {
+                const scrollCheck = window.scrollY > 100
+                if (scrollCheck !== scroll) {
+                    setScroll(scrollCheck)
+                }
+            })
+        }
     }, [])
     return (
         <>

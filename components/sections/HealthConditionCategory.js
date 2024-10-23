@@ -29,13 +29,13 @@ export default function HealthConditionCategory() {
                         <div className="col-md-12">
                             <div className="tpsection mb-40">
                                 <h4 className="tpsection__title">Emergency <span> Care <img
-                                    src="/assets/img/icon/title-shape-01.jpg" alt=""/></span></h4>
+                                    src="/assets/img/icon/title-shape-01.jpg" alt="" /></span></h4>
                             </div>
                         </div>
                     </div>
                     <div className="custom-row category-border pb-45">
                         {/* Dynamically render categories */}
-                        {categories.length > 0 ? (
+                        {categories?.length > 0 ? (
                             categories.map((category, index) => (
                                 <div key={index} className="tpcategory mb-40">
                                     <div className="tpcategory__icon p-relative">

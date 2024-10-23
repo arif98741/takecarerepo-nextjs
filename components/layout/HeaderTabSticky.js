@@ -1,3 +1,4 @@
+'use client'
 import Link from "next/link"
 import CartShow from "../elements/CartShow"
 import WishListShow from "../elements/WishListShow"

@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 const FilterShopBox2 = ({ users }) => {
     return (
         <>
-            {users.length > 0 ? (
+            {users?.length > 0 ? (
                 users.map((user, i) => (
                     <Fragment key={i}>
                         <div className="shop-card mr-15">

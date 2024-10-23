@@ -1,4 +1,6 @@
+'use client'
 import Link from "next/link"
+
 
 export default function Pagination({
     prev,
@@ -13,7 +15,7 @@ export default function Pagination({
             <div className="basic-pagination">
                 <nav>
                     <ul>
-                        {getPaginationGroup.length <= 0 ? null : (
+                        {getPaginationGroup?.length <= 0 ? null : (
                             <li onClick={prev}>
                                 {currentPage === 1 ? null : (
                                     <a>
@@ -39,7 +41,7 @@ export default function Pagination({
                             )
                         })}
 
-                        {getPaginationGroup.length <= 0 ? null : (
+                        {getPaginationGroup?.length <= 0 ? null : (
                             <li onClick={next}>
                                 {currentPage >= pages ? null : (
                                     <a>

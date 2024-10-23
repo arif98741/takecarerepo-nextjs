@@ -50,7 +50,7 @@ export default function Slider1() {
                             <div className="tp-slider-area p-relative">
                                 <div className="swiper-container slider-active">
                                     <Swiper {...swiperOptions}>
-                                        {sliders.length > 0 ? (
+                                        {sliders?.length > 0 ? (
                                             sliders.map((slider, index) => (
                                                 <SwiperSlide key={index}>
                                                     <div className="tp-slide-item">
@@ -81,7 +81,7 @@ export default function Slider1() {
                                         )}
                                     </Swiper>
                                 </div>
-                                <div className="slider-pagination"/>
+                                <div className="slider-pagination" />
                             </div>
                         </div>
 
@@ -92,7 +92,7 @@ export default function Slider1() {
                                     <div className="tpslider-banner tp-slider-sm-banner mb-30">
                                         <Link href="/shop-details">
                                             <div className="tpslider-banner__img">
-                                                <img src="/assets/img/slider/banner-slider-01.jpg" alt=""/>
+                                                <img src="/assets/img/slider/banner-slider-01.jpg" alt="" />
                                                 <div className="tpslider-banner__content">
                                                     <span className="tpslider-banner__sub-title">Hand made</span>
                                                     <h4 className="tpslider-banner__title">New Modern Stylist
@@ -106,7 +106,7 @@ export default function Slider1() {
                                     <div className="tpslider-banner">
                                         <Link href="/shop-details">
                                             <div className="tpslider-banner__img">
-                                            <img src="/assets/img/slider/banner-slider-02.jpg" alt=""/>
+                                                <img src="/assets/img/slider/banner-slider-02.jpg" alt="" />
                                                 <div className="tpslider-banner__content">
                                                     <span className="tpslider-banner__sub-title">Popular</span>
                                                     <h4 className="tpslider-banner__title">Energy with our newest collection</h4>
