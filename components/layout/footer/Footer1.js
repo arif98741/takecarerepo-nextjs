@@ -1,5 +1,4 @@
 import Link from "next/link"
-import {router} from "next/client";
 
 export default function Footer1() {
     return (
@@ -15,14 +14,14 @@ export default function Footer1() {
                                             <Link href="/"><img src="/assets/img/logo/logo.png" alt="logo" /></Link>
                                         </div>
                                         <div className="footer-content">
-                                            <p>Get emergency medical service <br/>at any time anywhere by <br/>nearest
+                                            <p>Get emergency medical service <br />at any time anywhere by <br />nearest
                                                 medical professional through Take Care.</p>
 
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-lg-2 col-md-4 col-sm-6">
-                                <div className="footer-widget footer-col-2 ml-30 mb-40">
+                                    <div className="footer-widget footer-col-2 ml-30 mb-40">
                                         {/*<h4 className="footer-widget__title mb-30">Information</h4>*/}
                                         {/*<div className="footer-widget__links">*/}
                                         {/*    <ul>*/}
@@ -68,11 +67,11 @@ export default function Footer1() {
                                         <h4 className="footer-widget__title mb-30">Contact Us</h4>
                                         <p>To get a quote contact us!</p>
                                         <div className="footer-widget__newsletter">
-                                                <Link href="/contact" passHref>
-                                                    <button className="footer-widget__fw-news-btn tpsecondary-btn">
-                                                        Contact Us <i className="fal fa-long-arrow-right" />
-                                                    </button>
-                                                </Link>
+                                            <Link href="/contact" passHref>
+                                                <button className="footer-widget__fw-news-btn tpsecondary-btn">
+                                                    Contact Us <i className="fal fa-long-arrow-right" />
+                                                </button>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

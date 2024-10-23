@@ -11,20 +11,20 @@ export default function BlogPost({ style, showItem, showPagination }) {
 
     let [pagination, setPagination] = useState([])
     let [limit, setLimit] = useState(showLimit)
-    let [pages, setPages] = useState(Math.ceil(data.length / limit))
+    let [pages, setPages] = useState(Math.ceil(data?.length / limit))
 
     useEffect(() => {
         cratePagination()
-    }, [limit, pages, data.length])
+    }, [limit, pages, data?.length])
 
     const cratePagination = () => {
         // set pagination
-        let arr = new Array(Math.ceil(data.length / limit))
+        let arr = new Array(Math.ceil(data?.length / limit))
             .fill()
             .map((_, idx) => idx + 1)
 
         setPagination(arr)
-        setPages(Math.ceil(data.length / limit))
+        setPages(Math.ceil(data?.length / limit))
     }
 
     const startIndex = currentPage * limit - limit
@@ -51,7 +51,7 @@ export default function BlogPost({ style, showItem, showPagination }) {
         <>
 
 
-            {getPaginatedProducts.length === 0 && (
+            {getPaginatedProducts?.length === 0 && (
                 <h3>No Products Found </h3>
             )}
 

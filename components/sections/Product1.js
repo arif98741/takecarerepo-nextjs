@@ -12,7 +12,7 @@ export default function Product1() {
             const data = await response.json();
             if (data.success) {
                 // Filter out expertises with no users
-                const filteredExpertises = data.data.filter(expertise => expertise.users.length > 0);
+                const filteredExpertises = data.data.filter(expertise => expertise.users?.length > 0);
                 setExpertises(filteredExpertises);
             }
         } catch (error) {
