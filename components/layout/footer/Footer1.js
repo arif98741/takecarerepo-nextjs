@@ -85,8 +85,7 @@ export default function Footer1() {
                                             <i className="far fa-phone" />
                                         </div>
                                         <div className="footer-cta__text">
-                                            <Link href="/tel:+8801827370397">+8801827370397</Link>
-                                            {/*<span>Working 8:00 - 22:00</span>*/}
+                                            <a href="tel:+8801827370397">+8801827370397</a> {/*<span>Working 8:00 - 22:00</span>*/}
                                         </div>
                                     </div>
                                 </div>
@@ -110,8 +109,8 @@ export default function Footer1() {
                             <div className="row">
                                 <div className="col-xl-6 col-lg-7 col-md-5 col-sm-12">
                                     <div className="footer-copyright__content">
-                                        <span>Copyright {new Date().getFullYear()} <Link href="/">©TAKECARE</Link>. All rights reserved. Developed by
-                                            <Link href="https://takecare.ltd"> TAKECARE</Link>.</span>
+                                        <span>Copyright {new Date().getFullYear()} <Link href="/">©Take Care Health Ltd.</Link>. All rights reserved. Developed by
+                                            <Link href="https://takecare.ltd"> Take Care Health Ltd.</Link>.</span>
                                     </div>
                                 </div>
                                 {/*<div className="col-xl-6 col-lg-5 col-md-7 col-sm-12">*/}

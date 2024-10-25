@@ -87,8 +87,7 @@ export default function Contact() {
                                                     <li><i className="fal fa-map-marker-alt" /> <Link href="#">Plot: 556, Road: 09, Baitul Aman Housing Society, Dhaka 1207, Bangladesh</Link></li>
                                                     <li>
                                                         <i className="fal fa-phone" />
-                                                        <Link href="">+8801827370397</Link>
-                                                    </li>
+                                                        <a href="tel:+8801827370397">+8801827370397</a></li>
                                                 </ul>
                                             </div>
                                         </div>

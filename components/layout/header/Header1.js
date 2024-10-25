@@ -148,8 +148,7 @@ export default function Header1({scroll, isMobileMenu, handleMobileMenu, isCartS
                                                         <i className="fal fa-phone"/>
                                                     </div>
                                                     <div className="menu-contact__info">
-                                                        <Link href="/tel:+8801827370397">+8801827370397</Link>
-                                                    </div>
+                                                        <a href="tel:+8801827370397">+8801827370397</a></div>
                                                 </div>
                                             </li>
                                         </ul>

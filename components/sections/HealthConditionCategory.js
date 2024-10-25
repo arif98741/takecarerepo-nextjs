@@ -28,7 +28,7 @@ export default function HealthConditionCategory() {
                     <div className="row">
                         <div className="col-md-12">
                             <div className="tpsection mb-40">
-                                <h4 className="tpsection__title">Emergency <span> Care <img
+                                <h4 className="tpsection__title">Long Term <span> Care <img
                                     src="/assets/img/icon/title-shape-01.jpg" alt="" /></span></h4>
                             </div>
                         </div>

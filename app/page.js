@@ -7,8 +7,8 @@ import Slider1 from "@/components/sections/Slider1"
 import LongTermCategory from "@/components/sections/LongTermCategory";
 
 export const metadata = {
-    title: 'TakeCare - Healthcare at DoorStep',
-    description: 'Healthcare at doorstep',
+    title: 'Take Care - Healthcare at Door Step',
+    description: 'Healthcare at Door Step',
 }
 export default function Home() {
     return (

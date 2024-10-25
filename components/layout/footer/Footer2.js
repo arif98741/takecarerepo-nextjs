@@ -94,8 +94,7 @@ export default function Footer2() {
                                             <i className="far fa-phone" />
                                         </div>
                                         <div className="footer-cta__text">
-                                            <Link href="/tel:+8801827370397">+8801827370397</Link>
-                                            {/*<span>Working 8:00 - 22:00</span>*/}
+                                            <a href="tel:+8801827370397">+8801827370397</a> {/*<span>Working 8:00 - 22:00</span>*/}
                                         </div>
                                     </div>
                                 </div>
