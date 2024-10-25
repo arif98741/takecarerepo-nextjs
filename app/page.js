@@ -6,10 +6,14 @@ import Shop from "@/components/sections/Shop"
 import Slider1 from "@/components/sections/Slider1"
 import LongTermCategory from "@/components/sections/LongTermCategory";
 
+// app/layout.js (or wherever your layout file is located)
 export const metadata = {
     title: 'Take Care - Healthcare at Door Step',
     description: 'Healthcare at Door Step',
-}
+    icons: {
+        icon: '/assets/img/logo/favicon.png',  // Path to your favicon
+    },
+};
 export default function Home() {
     return (
         <>
