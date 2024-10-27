@@ -62,7 +62,7 @@ export default function Checkout() {
 
         console.log(payload)
         try {
-            const response = await axios.post('https://cors-proxy.fringe.zone/https://api.takecare.ltd/api/v1/web-orders', payload);
+            const response = await axios.post('https://corsproxy.io/?https://api.takecare.ltd/api/v1/web-orders', payload);
             console.log("Order submitted successfully:", response.data);
             dispatch(removeCart())
             setFirstName("");
@@ -257,6 +257,29 @@ export default function Checkout() {
                                                         />
                                                     </div>
                                                 </div>
+                                                <div className="col-md-6">
+                                                    <div className="payment-method">
+                                                        <div>
+                                                            {loading ? (
+                                                                <div className="loader">Loading...</div> // Replace with your loader component or style
+                                                            ) : (
+                                                                <button
+                                                                    className="tp-btn tp-color-btn"
+                                                                    type="submit"
+                                                                    disabled={total === 0}
+                                                                    style={{
+                                                                        backgroundColor: total === 0 ? '#ccc' : '#28a745',
+                                                                        color: total === 0 ? '#666' : '#fff',
+                                                                        cursor: total === 0 ? 'not-allowed' : 'pointer',
+                                                                        opacity: total === 0 ? 0.6 : 1
+                                                                    }}
+                                                                >
+                                                                    Place Order
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -275,10 +298,11 @@ export default function Checkout() {
                                                     {cart?.map((item) => (
                                                         <tr key={item.id} className="cart_item">
                                                             <td className="product-name">
-                                                                {item.name} <strong className="product-quantity">{item.service_name} × {item.qty}</strong>
+                                                                {item.name} <strong
+                                                                className="product-quantity">{item.service_name} × {item.qty}</strong>
                                                             </td>
                                                             <td className="product-total">
-                                                                <span className="amount">TK. {(item.qty * item.price).toFixed(2)}</span>
+                                                            <span className="amount">TK. {(item.qty * item.price).toFixed(2)}</span>
                                                             </td>
                                                         </tr>
                                                     ))}
@@ -290,27 +314,6 @@ export default function Checkout() {
                                                     </tr>
                                                     </tfoot>
                                                 </table>
-                                            </div>
-                                            <div className="payment-method">
-                                                <div>
-                                                    {loading ? (
-                                                        <div className="loader">Loading...</div> // Replace with your loader component or style
-                                                    ) : (
-                                                        <button
-                                                            className="tp-btn tp-color-btn"
-                                                            type="submit"
-                                                            disabled={total === 0}
-                                                            style={{
-                                                                backgroundColor: total === 0 ? '#ccc' : '#28a745',
-                                                                color: total === 0 ? '#666' : '#fff',
-                                                                cursor: total === 0 ? 'not-allowed' : 'pointer',
-                                                                opacity: total === 0 ? 0.6 : 1
-                                                            }}
-                                                        >
-                                                            Place Order
-                                                        </button>
-                                                    )}
-                                                </div>
                                             </div>
                                         </div>
                                     </div>

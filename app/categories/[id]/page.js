@@ -9,7 +9,7 @@ export default function ShopByCategory({ params }) {
     const [categoryData, setCategoryData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [addedItems, setAddedItems] = useState([]); // To keep track of items added to the cart
+    const [addedItems, setAddedItems] = useState([]); // Track items added to the cart
 
     const { id } = params; // Destructuring dynamic route param
     const dispatch = useDispatch();
@@ -75,7 +75,8 @@ export default function ShopByCategory({ params }) {
                                                         margin: '0 auto',
                                                         display: 'flex',
                                                         flexDirection: 'column',
-                                                        justifyContent: 'space-between'
+                                                        justifyContent: 'space-between',
+                                                        position: 'relative' // Set card container as relative
                                                     }}>
                                                         <img
                                                             src={`https://api.takecare.ltd/${service.service_image_thumbnail}`}
@@ -101,20 +102,26 @@ export default function ShopByCategory({ params }) {
                                                                 Price: {service.price} BDT
                                                             </p>
                                                         </div>
-                                                        <div style={{ padding: '10px' }}>
+                                                        <div style={{
+                                                            position: 'absolute', // Make the button container absolute
+                                                            bottom: '10px',       // Place it at the bottom of the card
+                                                            width: '90%',         // Set width to fit within padding
+                                                            left: '50%',          // Center it horizontally
+                                                            transform: 'translateX(-50%)', // Center alignment
+                                                        }}>
                                                             {/* Conditionally render the button if the item is not yet added */}
                                                             {!addedItems.includes(service.id) ? (
                                                                 <button
                                                                     className="btn btn-add-to-cart"
                                                                     style={{
-                                                                        fontSize: '10px', /* Smaller font size */
+                                                                        fontSize: '10px',
                                                                         width: '100%',
                                                                         backgroundColor: '#28a745',
                                                                         color: 'white',
-                                                                        borderRadius: '15px', /* Smaller border radius */
+                                                                        borderRadius: '15px',
                                                                         border: 'none',
                                                                         fontWeight: 'bold',
-                                                                        padding: '5px 10px', /* Reduced padding */
+                                                                        padding: '5px 10px',
                                                                         transition: 'background-color 0.3s ease, box-shadow 0.3s ease'
                                                                     }}
                                                                     onClick={() => addToCart(service.id)}
