@@ -50,16 +50,16 @@ export default function Footer1() {
                                 </div>
                                 <div className="col-lg-2 col-md-4 col-sm-6">
                                     <div className="footer-widget footer-col-4 mb-40">
-                                        {/*<h4 className="footer-widget__title mb-30">Social Network</h4>*/}
-                                        {/*<div className="footer-widget__links">*/}
-                                        {/*    <ul>*/}
-                                        {/*        <li><Link href="#"><i className="fab fa-facebook-f" />Facebook</Link></li>*/}
-                                        {/*        <li><Link href="#"><i className="fab fa-dribbble" />Dribbble</Link></li>*/}
-                                        {/*        <li><Link href="#"><i className="fab fa-twitter" />Twitter</Link></li>*/}
-                                        {/*        <li><Link href="#"><i className="fab fa-behance" />Behance</Link></li>*/}
-                                        {/*        <li><Link href="#"><i className="fab fa-youtube" />Youtube</Link></li>*/}
-                                        {/*    </ul>*/}
-                                        {/*</div>*/}
+                                        <h4 className="footer-widget__title mb-30">Social Network</h4>
+                                        <div className="footer-widget__links">
+                                            <ul>
+                                                <li><Link href="https://www.facebook.com/takecare.ltd"><i className="fab fa-facebook-f" />Facebook</Link></li>
+                                                <li><Link href="#"><i className="fab fa-linkedin" />LinkedIn</Link></li>
+                                                <li><Link href="#"><i className="fab fa-instagram" />Instagram</Link></li>
+                                                <li><Link href="#"><i className="fab fa-facebook-messenger" />Messenger</Link></li>
+                                                <li><Link href="#"><i className="fab fa-youtube" />Youtube</Link></li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="col-lg-3 col-md-4">
