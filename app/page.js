@@ -5,6 +5,7 @@ import Product1 from "@/components/sections/Product1"
 import Shop from "@/components/sections/Shop"
 import Slider1 from "@/components/sections/Slider1"
 import LongTermCategory from "@/components/sections/LongTermCategory";
+import Testimonial1 from "@/components/sections/Testimonial1";
 
 // app/layout.js (or wherever your layout file is located)
 export const metadata = {
@@ -22,6 +23,8 @@ export default function Home() {
                 <HealthConditionCategory/>
                 <LongTermCategory/>
                 <Product1/>
+                <Testimonial1 />
+
                 {/*<DealProduct1/>*/}
                 {/*<Shop/>*/}
             </Layout>
