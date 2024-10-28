@@ -54,10 +54,10 @@ export default function Footer1() {
                                         <div className="footer-widget__links">
                                             <ul>
                                                 <li><Link href="https://www.facebook.com/takecare.ltd"><i className="fab fa-facebook-f" />Facebook</Link></li>
-                                                <li><Link href="#"><i className="fab fa-linkedin" />LinkedIn</Link></li>
-                                                <li><Link href="#"><i className="fab fa-instagram" />Instagram</Link></li>
-                                                <li><Link href="#"><i className="fab fa-facebook-messenger" />Messenger</Link></li>
-                                                <li><Link href="#"><i className="fab fa-youtube" />Youtube</Link></li>
+                                                <li><Link href="https://www.linkedin.com/company/takecare-ltd/"><i className="fab fa-linkedin" />LinkedIn</Link></li>
+                                                <li><Link href="https://www.instagram.com/takecare.ltd/"><i className="fab fa-instagram" />Instagram</Link></li>
+                                                <li><Link href="m.me/101542532314132"><i className="fab fa-facebook-messenger" />Messenger</Link></li>
+                                                <li><Link href="https://www.youtube.com/@takecareltd"><i className="fab fa-youtube" />Youtube</Link></li>
                                             </ul>
                                         </div>
                                     </div>
