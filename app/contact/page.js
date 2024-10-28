@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {toast} from "react-toastify";
 
+
 export default function Contact() {
     // State to handle form fields
     const [formData, setFormData] = useState({

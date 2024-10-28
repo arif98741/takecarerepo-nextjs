@@ -14,7 +14,9 @@ import Header3 from "./header/Header3"
 import Header4 from "./header/Header4"
 import Header5 from "./header/Header5"
 
+
 export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumbTitle, children }) {
+
     const [scroll, setScroll] = useState(0)
     // Mobile Menu
     const [isMobileMenu, setMobileMenu] = useState(false)
