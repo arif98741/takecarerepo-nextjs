@@ -65,9 +65,9 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                             </div>
                         </div>
                     </div>
-                    <div className="tpcart__free-shipping text-center">
-                        <span>Free shipping for orders <b>under 10km</b></span>
-                    </div>
+                    {/*<div className="tpcart__free-shipping text-center">*/}
+                    {/*    <span>Free shipping for orders <b>under 10km</b></span>*/}
+                    {/*</div>*/}
                 </div>
             </div>
             <div className={`cartbody-overlay ${isCartSidebar ? "opened" : ""}`} onClick={handleCartSidebar} />
