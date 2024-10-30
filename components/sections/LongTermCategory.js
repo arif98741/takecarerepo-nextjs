@@ -77,7 +77,7 @@ export default function LongTermCategory() {
                                     </div>
                                     <div className="tpcategory__content">
                                         <h5 className="tpcategory__title">
-                                            <Link href={`/categories/${category.id}`} target="_blank" rel="noopener noreferrer">
+                                            <Link href={`/categories/${category.id}`} target="" rel="noopener noreferrer">
                                                 {category.category_name}
                                             </Link>
                                         </h5>
