@@ -17,19 +17,21 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
     let total = 0;
     cart?.forEach((item) => {
         const price = item.qty * item.price; // Use item.price directly
-        total = total + price;
+        total += price; // Use shorthand for adding
     });
 
     return (
         <>
             <div className={`tpcartinfo tp-cart-info-area p-relative ${isCartSidebar ? "tp-sidebar-opened" : ""}`}>
-                <button className="tpcart__close" onClick={handleCartSidebar}><i className="fal fa-times" /></button>
+                <button className="tpcart__close" onClick={handleCartSidebar}>
+                    <i className="fal fa-times" />
+                </button>
                 <div className="tpcart">
                     <h4 className="tpcart__title">Your Cart</h4>
-                    <div className="tpcart__product">
+                    <div className="tpcart__product" style={{ maxHeight: '600px', overflowY: 'auto' }}> {/* Increased maxHeight to 600px */}
                         <div className="tpcart__product-list">
                             <ul>
-                                {cart?.map((item,i) => (
+                                {cart?.map((item, i) => (
                                     <li key={i}>
                                         <div className="tpcart__item">
                                             <div className="tpcart__img">
@@ -41,7 +43,8 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                                             </div>
                                             <div className="tpcart__content">
                                                 {/* Updated title field */}
-                                                <span className="tpcart__content-title"><Link href="/shop-details">{item.service_name}</Link>
+                                                <span className="tpcart__content-title">
+                                                    <Link href="/shop-details">{item.service_name}</Link>
                                                 </span>
                                                 <div className="tpcart__cart-price">
                                                     <span className="quantity">{item?.qty} x </span>
@@ -65,12 +68,25 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                             </div>
                         </div>
                     </div>
-                    {/*<div className="tpcart__free-shipping text-center">*/}
-                    {/*    <span>Free shipping for orders <b>under 10km</b></span>*/}
-                    {/*</div>*/}
                 </div>
             </div>
             <div className={`cartbody-overlay ${isCartSidebar ? "opened" : ""}`} onClick={handleCartSidebar} />
+
+            {/* Inline CSS for Scrollbar */}
+            <style jsx>{`
+                .tpcart__product::-webkit-scrollbar {
+                    width: 8px; /* Width of the scrollbar */
+                }
+
+                .tpcart__product::-webkit-scrollbar-thumb {
+                    background: #888; /* Color of the scrollbar thumb */
+                    border-radius: 4px; /* Rounded corners for the scrollbar thumb */
+                }
+
+                .tpcart__product::-webkit-scrollbar-thumb:hover {
+                    background: #555; /* Color of the scrollbar thumb on hover */
+                }
+            `}</style>
         </>
     )
 }
