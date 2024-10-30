@@ -3,6 +3,34 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import '/public/assets/css/LongTermCategory.css'; // Corrected path to the CSS file
 
+const shimmerStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginBottom: '20px',
+};
+
+const shimmerAnimation = {
+    background: 'linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%)',
+    backgroundSize: '200% 100%',
+    animation: 'shimmer 1.5s infinite',
+    borderRadius: '4px',
+    marginBottom: '15px',
+};
+
+const styles = {
+    shimmerIcon: {
+        width: '45px',
+        height: '40px',
+        ...shimmerAnimation,
+    },
+    shimmerTitle: {
+        width: '100px',
+        height: '20px',
+        ...shimmerAnimation,
+    },
+};
+
 export default function LongTermCategory() {
     const [categories, setCategories] = useState([]); // State to store categories
 
@@ -57,11 +85,35 @@ export default function LongTermCategory() {
                                 </div>
                             ))
                         ) : (
-                            <p>Loading categories...</p>
+                            // Shimmer loader displayed while categories are loading
+                            <>
+                                {[...Array(5)].map((_, index) => (
+                                    <div key={index} className="tpcategory mb-40" style={shimmerStyle}>
+                                        <div className="tpcategory__icon p-relative">
+                                            <div style={styles.shimmerIcon} />
+                                        </div>
+                                        <div className="tpcategory__content">
+                                            <div style={styles.shimmerTitle} />
+                                        </div>
+                                    </div>
+                                ))}
+                            </>
                         )}
                     </div>
                 </div>
             </section>
+
+            {/* CSS for shimmer effect */}
+            <style jsx>{`
+                @keyframes shimmer {
+                    0% {
+                        background-position: 200% 0;
+                    }
+                    100% {
+                        background-position: 0 0;
+                    }
+                }
+            `}</style>
         </>
     );
 }

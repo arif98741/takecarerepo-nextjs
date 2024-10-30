@@ -9,7 +9,7 @@ export default function ShopByCategory({ params }) {
     const [categoryData, setCategoryData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [addedItems, setAddedItems] = useState([]); // Track items added to the cart
+    const [addedItems, setAddedItems] = useState(new Set()); // Using Set for better performance
 
     const { id } = params; // Destructuring dynamic route param
     const dispatch = useDispatch();
@@ -17,9 +17,8 @@ export default function ShopByCategory({ params }) {
     // Function to add the item to the cart
     const addToCart = (serviceId) => {
         const item = categoryData?.services?.find((item) => item.id === serviceId);
-        console.log(item);
         dispatch(addCart({ product: item }));
-        setAddedItems((prevAddedItems) => [...prevAddedItems, serviceId]); // Add item ID to the addedItems list
+        setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId)); // Add item ID to the Set
     };
 
     const handleOnClick = (index) => {
@@ -29,7 +28,6 @@ export default function ShopByCategory({ params }) {
     // Fetch data from the API
     useEffect(() => {
         if (id) {
-            console.log("Fetching category data for ID:", id);
             fetchCategoryData(id);
         }
     }, [id]);
@@ -51,8 +49,8 @@ export default function ShopByCategory({ params }) {
         }
     };
 
-    // If data is still loading, show a loading message
-    if (loading) return <div>Loading...</div>;
+    // If data is still loading, show a shimmer loader
+    if (loading) return <ShimmerLoader />;
 
     // If there was an error fetching data
     if (error) return <div>{error}</div>;
@@ -66,7 +64,7 @@ export default function ShopByCategory({ params }) {
                             <div className="col-lg-12 col-md-12">
                                 <div className="product-sidebar__product-item">
                                     <div className="row">
-                                        {categoryData?.services && categoryData.services?.length > 0 ? (
+                                        {categoryData?.services && categoryData.services.length > 0 ? (
                                             categoryData.services.map(service => (
                                                 <div key={service.id} className="col-md-6 col-lg-3 mb-3">
                                                     <div className="card" style={{
@@ -82,10 +80,18 @@ export default function ShopByCategory({ params }) {
                                                             src={`https://api.takecare.ltd/${service.service_image_thumbnail}`}
                                                             className="card-img-top"
                                                             alt={service.service_name}
-                                                            style={{ height: '150px', objectFit: 'cover' }}
+                                                            style={{
+                                                                width: '100%',             // Set width to 100% to fit the card
+                                                                maxHeight: '150px',       // Set a maximum height
+                                                                objectFit: 'contain',     // Maintain aspect ratio without cutting off
+                                                            }}
                                                         />
-                                                        <div className="card-body" style={{ padding: '10px', flexGrow: '1' }}>
-                                                            <h6 className="card-title" style={{ fontSize: '14px' }}>
+                                                        <div className="card-body"
+                                                             style={{padding: '10px', flexGrow: '1'}}>
+                                                            <h6 className="card-title" style={{
+                                                                fontSize: '14px',
+                                                                textAlign: 'center' // Center the text
+                                                            }}>
                                                                 {service.service_name}
                                                             </h6>
                                                             <p className="card-text" style={{
@@ -98,9 +104,13 @@ export default function ShopByCategory({ params }) {
                                                             }}>
                                                                 {service.description}
                                                             </p>
-                                                            <p className="card-text" style={{ fontWeight: 'bold', fontSize: '12px' }}>
-                                                                Price: {service.price} BDT
-                                                            </p>
+                                                            {/* Conditionally render price only if it's greater than 0 */}
+                                                            {service.price > 0 && (
+                                                                <p className="card-text"
+                                                                   style={{fontWeight: 'bold', fontSize: '12px'}}>
+                                                                    Price: {service.price} BDT
+                                                                </p>
+                                                            )}
                                                         </div>
                                                         <div style={{
                                                             position: 'absolute', // Make the button container absolute
@@ -110,7 +120,7 @@ export default function ShopByCategory({ params }) {
                                                             transform: 'translateX(-50%)', // Center alignment
                                                         }}>
                                                             {/* Conditionally render the button if the item is not yet added */}
-                                                            {!addedItems.includes(service.id) ? (
+                                                            {!addedItems.has(service.id) ? (
                                                                 <button
                                                                     className="btn btn-add-to-cart"
                                                                     style={{
@@ -122,11 +132,18 @@ export default function ShopByCategory({ params }) {
                                                                         border: 'none',
                                                                         fontWeight: 'bold',
                                                                         padding: '5px 10px',
-                                                                        transition: 'background-color 0.3s ease, box-shadow 0.3s ease'
+                                                                        transition: 'background-color 0.3s ease, box-shadow 0.3s ease',
+                                                                        display: 'flex', // Flexbox for alignment
+                                                                        alignItems: 'center', // Center the icon vertically
+                                                                        justifyContent: 'center', // Center the icon horizontally
                                                                     }}
                                                                     onClick={() => addToCart(service.id)}
                                                                 >
-                                                                    Add to Cart
+                                                                    <i className="fas fa-plus" style={{
+                                                                        fontSize: '16px',
+                                                                        marginRight: '5px'
+                                                                    }}></i> {/* Font Awesome icon */}
+                                                                    Add
                                                                 </button>
                                                             ) : (
                                                                 <button
@@ -163,3 +180,88 @@ export default function ShopByCategory({ params }) {
         </>
     );
 }
+
+// Shimmer Loader Component
+const ShimmerLoader = () => {
+    return (
+        <div className="shimmer-loader">
+            {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="shimmer-card">
+                    <div className="shimmer-image" />
+                    <div className="shimmer-title" />
+                    <div className="shimmer-description" />
+                    <div className="shimmer-price" />
+                </div>
+            ))}
+            <style jsx>{`
+                .shimmer-loader {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    padding: 20px;
+                }
+
+                .shimmer-card {
+                    width: 250px;
+                    height: 350px;
+                    background: #f0f0f0;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    position: relative;
+                    animation: pulse 1.5s infinite;
+                }
+
+                .shimmer-image {
+                    width: 100%;
+                    height: 150px;
+                    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+                    background-size: 400% 100%;
+                    animation: shimmer 1.5s infinite;
+                }
+
+                .shimmer-title,
+                .shimmer-description,
+                .shimmer-price {
+                    margin: 10px 0;
+                    height: 12px;
+                    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+                    background-size: 400% 100%;
+                    animation: shimmer 1.5s infinite;
+                }
+
+                .shimmer-title {
+                    width: 70%;
+                }
+
+                .shimmer-description {
+                    width: 100%;
+                }
+
+                .shimmer-price {
+                    width: 50%;
+                }
+
+                @keyframes shimmer {
+                    0% {
+                        background-position: -400% 0;
+                    }
+                    100% {
+                        background-position: 400% 0;
+                    }
+                }
+
+                @keyframes pulse {
+                    0% {
+                        transform: scale(1);
+                    }
+                    50% {
+                        transform: scale(1.02);
+                    }
+                    100% {
+                        transform: scale(1);
+                    }
+                }
+            `}</style>
+        </div>
+    );
+};
