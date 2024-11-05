@@ -1,6 +1,6 @@
 'use client'
-import Layout from "@/components/layout/Layout"
-import { useEffect, useState } from "react"
+import Layout from "@/components/layout/Layout";
+import { useEffect, useState } from "react";
 import { addCart } from "@/features/shopSlice";
 import { useDispatch } from "react-redux";
 
@@ -39,6 +39,8 @@ export default function ShopByCategory({ params }) {
 
             if (result.success) {
                 setCategoryData(result.data);
+                // Set the document title here
+                document.title = `Take Care - Healthcare at Door Step`;
             } else {
                 setError('Failed to fetch category data');
             }
