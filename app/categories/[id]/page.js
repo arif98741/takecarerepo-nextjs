@@ -1,7 +1,7 @@
 'use client'
 import Layout from "@/components/layout/Layout";
 import { useEffect, useState } from "react";
-import { addCart } from "@/features/shopSlice";
+import {addCart, removeCart} from "@/features/shopSlice";
 import { useDispatch } from "react-redux";
 
 export default function ShopByCategory({ params }) {
@@ -17,8 +17,37 @@ export default function ShopByCategory({ params }) {
     // Function to add the item to the cart
     const addToCart = (serviceId) => {
         const item = categoryData?.services?.find((item) => item.id === serviceId);
-        dispatch(addCart({ product: item }));
-        setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId)); // Add item ID to the Set
+
+        if (item && (item.service_type === "long" || item.service_type === "short")) {
+            const storedServiceType = localStorage.getItem("service_type");
+
+            // Check if service_type in localStorage matches the current item's service_type
+            if (!storedServiceType || storedServiceType === item.service_type) {
+                // If no service_type is set in localStorage or it matches, add the item to cart
+                dispatch(addCart({ product: item }));
+                setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId)); // Add item ID to the Set
+
+                // Update localStorage with the current item's service_type if not already set
+                if (!storedServiceType) {
+                    localStorage.setItem("service_type", item.service_type);
+                }
+            } else {
+                // If the service_type in localStorage does not match, prompt the user to clear the cart
+                const confirmClear = window.confirm(
+                    `Your cart contains items with a different service type (${storedServiceType}). Would you like to clear the cart and add this item instead?`
+                );
+
+                if (confirmClear) {
+                    dispatch(removeCart())
+                    localStorage.setItem("service_type", item.service_type);
+                    dispatch(addCart({ product: item }));
+                } else {
+                    console.log("User chose not to clear the cart. Item not added.");
+                }
+            }
+        } else {
+            console.log("Service type is not 'long' or 'short'. Item not added to cart.");
+        }
     };
 
     const handleOnClick = (index) => {
