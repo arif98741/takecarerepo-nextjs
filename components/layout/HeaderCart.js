@@ -12,6 +12,8 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
     const deleteCartHandler = (id) => {
         dispatch(deleteCart(id))
     }
+    const serviceType = typeof window !== 'undefined' ? localStorage.getItem('service_type') : null;
+
 
     // Subtotal and quantity handler
     let total = 0;
@@ -64,7 +66,16 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                             </div>
                             <div className="tpcart__checkout-btn">
                                 <Link className="tpcart-btn mb-10" href="/cart">View Cart</Link>
-                                <Link className="tpcheck-btn" href="/checkout">Checkout</Link>
+                                {serviceType==="long" ? (
+                                    <Link className="tpcheck-btn" href="/web-checkout">
+                                        Checkout
+                                    </Link>
+                                ) : (
+                                    <Link className="tpcheck-btn" href="/checkout">
+                                        Checkout
+                                    </Link>
+                                )}
+                                {/*<Link className="tpcheck-btn" href="/checkout">Checkout</Link>*/}
                             </div>
                         </div>
                     </div>
