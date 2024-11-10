@@ -1,7 +1,7 @@
 'use client'
 import Layout from "@/components/layout/Layout";
 import { useEffect, useState } from "react";
-import { addCart, removeCart } from "@/features/shopSlice";
+import { addCart,removeCart } from "@/features/shopSlice";
 import { useDispatch } from "react-redux";
 
 export default function ShopByCategory({ params }) {
@@ -175,7 +175,6 @@ export default function ShopByCategory({ params }) {
                                                                         justifyContent: 'center', // Center the icon horizontally
                                                                     }}
                                                                     onClick={() => addToCart(service.id)}
-                                                                    disabled={isAdding} // Disable the button while adding
                                                                 >
                                                                     <i className="fas fa-plus" style={{
                                                                         fontSize: '16px',
@@ -220,3 +219,86 @@ export default function ShopByCategory({ params }) {
 }
 
 // Shimmer Loader Component
+const ShimmerLoader = () => {
+    return (
+        <div className="shimmer-loader">
+            {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="shimmer-card">
+                    <div className="shimmer-image" />
+                    <div className="shimmer-title" />
+                    <div className="shimmer-description" />
+                    <div className="shimmer-price" />
+                </div>
+            ))}
+            <style jsx>{`
+                .shimmer-loader {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 20px;
+                    padding: 20px;
+                }
+
+                .shimmer-card {
+                    width: 250px;
+                    height: 350px;
+                    background: #f0f0f0;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    position: relative;
+                    animation: pulse 1.5s infinite;
+                }
+
+                .shimmer-image {
+                    width: 100%;
+                    height: 150px;
+                    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+                    background-size: 400% 100%;
+                    animation: shimmer 1.5s infinite;
+                }
+
+                .shimmer-title,
+                .shimmer-description,
+                .shimmer-price {
+                    margin: 10px 0;
+                    height: 12px;
+                    background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+                    background-size: 400% 100%;
+                    animation: shimmer 1.5s infinite;
+                }
+
+                .shimmer-title {
+                    width: 70%;
+                }
+
+                .shimmer-description {
+                    width: 100%;
+                }
+
+                .shimmer-price {
+                    width: 50%;
+                }
+
+                @keyframes shimmer {
+                    0% {
+                        background-position: -400% 0;
+                    }
+                    100% {
+                        background-position: 400% 0;
+                    }
+                }
+
+                @keyframes pulse {
+                    0% {
+                        transform: scale(1);
+                    }
+                    50% {
+                        transform: scale(1.02);
+                    }
+                    100% {
+                        transform: scale(1);
+                    }
+                }
+            `}</style>
+        </div>
+    );
+};
