@@ -9,10 +9,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Check out the code from the repository
       - uses: actions/checkout@v1
 
-      # Execute remote commands on the TakeCare server
       - name: Deploy Next.js App to TakeCare server
         uses: appleboy/ssh-action@master
         with:
@@ -22,6 +20,11 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
             cd /var/www/html/take-care-front
+            nvm install 18
+            nvm use 18
+            npm install -g pm2
             git pull origin master
+            npm install --legacy-peer-deps
             npm run build
-            pm2 restart 0
+            pm2 stop next-app || true
+            pm2 start npm --name "next-app" -- start
