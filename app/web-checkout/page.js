@@ -326,7 +326,8 @@ export default function Checkout() {
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="checkout-form-list">
-                                                        <label>State / County <span className="required">*</span></label>
+                                                        <label>State / County <span
+                                                            className="required">*</span></label>
                                                         <input
                                                             type="text"
                                                             value={state}
@@ -336,7 +337,8 @@ export default function Checkout() {
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="checkout-form-list">
-                                                        <label>Postcode / Zip <span className="required">*</span></label>
+                                                        <label>Postcode / Zip <span
+                                                            className="required">*</span></label>
                                                         <input
                                                             type="text"
                                                             placeholder="Postcode / Zip"
@@ -392,35 +394,19 @@ export default function Checkout() {
                                     </div>
 
                                     <div className="col-lg-6 col-md-12">
-                                        <div className="your-order">
-                                            <h3>Your order</h3>
-                                            <div className="your-order-table table-responsive">
-                                                <table>
-                                                    <thead>
-                                                    <tr>
-                                                        <th className="product-name">Service</th>
-                                                        <th className="product-total">Total</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    {cart?.map((item) => (
-                                                        <tr key={item.id} className="cart_item">
-                                                            <td className="product-name">
-                                                                {item.name} <strong className="product-quantity">{item.service_name} × {item.qty}</strong>
-                                                            </td>
-                                                            <td className="product-total">
-                                                                <span className="amount">TK. {(item.qty * item.price).toFixed(2)}</span>
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                    </tbody>
-                                                    <tfoot>
-                                                    <tr className="order-total">
-                                                        <th>Total</th>
-                                                        <td><strong><span className="amount">TK. {total.toFixed(2)}</span></strong></td>
-                                                    </tr>
-                                                    </tfoot>
-                                                </table>
+                                        <div className="google-maps">
+                                            <h3>Service Location</h3>
+                                            <div className="map-container">
+                                                <iframe
+                                                    title="Take Care Limited Location"
+                                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58423.60748756817!2d90.30353206155218!3d23.766077346412892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c1fa47914cb1%3A0xf1a9218c5755c484!2sTake%20Care%20Limited!5e0!3m2!1sen!2sca!4v1731289057228!5m2!1sen!2sca"
+                                                    width="100%"
+                                                    height="450"
+                                                    style={{border: "10"}}
+                                                    allowFullScreen
+                                                    loading="lazy"
+                                                    referrerPolicy="no-referrer-when-downgrade"
+                                                />
                                             </div>
                                         </div>
                                     </div>
