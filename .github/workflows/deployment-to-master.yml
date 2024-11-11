@@ -1,0 +1,28 @@
+name: Deployment to TakeCare Ubuntu VPS 18.04
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the code from the repository
+      - uses: actions/checkout@v1
+
+      # Execute remote commands on the TakeCare server
+      - name: Deploy Next.js App to TakeCare server
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          port: ${{ secrets.SSH_PORT }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script: |
+            cd /var/www/html/take-care-front
+            git pull origin master
+            npm install --force
+            npm run build
+            pm2 restart 0
