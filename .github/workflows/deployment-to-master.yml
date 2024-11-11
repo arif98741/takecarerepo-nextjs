@@ -23,6 +23,6 @@ jobs:
           script: |
             cd /var/www/html/take-care-front
             git pull origin master
-            npm install --force
+            npm install --legacy-peer-deps
             npm run build
             pm2 restart 0
