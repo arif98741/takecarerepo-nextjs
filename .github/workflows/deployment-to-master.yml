@@ -26,5 +26,5 @@ jobs:
             git pull origin master
             npm install --legacy-peer-deps
             npm run build
-            pm2 stop next-app || true
-            pm2 start npm --name "next-app" -- start
+            pm2 stop nextjs-app || true
+            pm2 start npm --name "nextjs-app" -- start
