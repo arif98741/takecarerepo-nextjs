@@ -3,6 +3,8 @@ import Layout from "@/components/layout/Layout";
 import { useEffect, useState } from "react";
 import { addCart,removeCart } from "@/features/shopSlice";
 import { useDispatch } from "react-redux";
+import { useRouter } from 'next/router';
+
 
 export default function ShopByCategory({ params }) {
     const [activeIndex, setActiveIndex] = useState(2);
@@ -22,29 +24,53 @@ export default function ShopByCategory({ params }) {
 
         if (item && (item.service_type === "long" || item.service_type === "short")) {
             const storedServiceType = localStorage.getItem("service_type");
+            const storedCategoryId = localStorage.getItem("category_id");
 
-            // Check if service_type in localStorage matches the current item's service_type
-            if (!storedServiceType || storedServiceType === item.service_type) {
-                // If no service_type is set in localStorage or it matches, add the item to cart
-                dispatch(addCart({ product: item }));
-                setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId)); // Add item ID to the Set
+            // Check if the current category matches the stored category
+            if (!storedCategoryId || storedCategoryId === id) {
+                // Check if service_type in localStorage matches the current item's service_type
+                if (!storedServiceType || storedServiceType === item.service_type) {
+                    // If no service_type is set or it matches, add the item to the cart
+                    dispatch(addCart({ product: item }));
+                    setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId));
 
-                // Update localStorage with the current item's service_type if not already set
-                if (!storedServiceType) {
-                    localStorage.setItem("service_type", item.service_type);
+                    // Update localStorage with service_type and category_id if not already set
+                    if (!storedServiceType) {
+                        localStorage.setItem("service_type", item.service_type);
+                    }
+                    if (!storedCategoryId) {
+                        localStorage.setItem("category_id", id);
+                    }
+                } else {
+                    // If the service_type does not match, prompt the user to clear the cart
+                    const confirmClear = window.confirm(
+                        `Your cart contains items with a different service type (${storedServiceType}). Would you like to clear the cart and add this item instead?`
+                    );
+
+                    if (confirmClear) {
+                        dispatch(removeCart());
+                        setAddedItems(new Set()); // Reset the added items set
+                        localStorage.setItem("service_type", item.service_type);
+                        localStorage.setItem("category_id", id);
+                        dispatch(addCart({ product: item }));
+                        setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId));
+                    } else {
+                        console.log("User chose not to clear the cart. Item not added.");
+                    }
                 }
             } else {
-                // If the service_type in localStorage does not match, prompt the user to clear the cart
+                // If the category does not match, prompt the user to clear the cart
                 const confirmClear = window.confirm(
-                    `Your cart contains items with a different service type (${storedServiceType}). Would you like to clear the cart and add this item instead?`
+                    `You are trying to add an item from a different category. Would you like to clear the cart and add this item instead?`
                 );
 
                 if (confirmClear) {
                     dispatch(removeCart());
-                    setAddedItems(new Set()); // Reset the added items set if the cart is cleared
+                    setAddedItems(new Set()); // Reset the added items set
                     localStorage.setItem("service_type", item.service_type);
+                    localStorage.setItem("category_id", id);
                     dispatch(addCart({ product: item }));
-                    setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId)); // Add item ID to the Set after clearing
+                    setAddedItems((prevAddedItems) => new Set(prevAddedItems).add(serviceId));
                 } else {
                     console.log("User chose not to clear the cart. Item not added.");
                 }
