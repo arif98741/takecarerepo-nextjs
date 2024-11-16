@@ -84,9 +84,24 @@ export default function Checkout() {
 
         console.log(payload)
         try {
-            const response = await axios.post('https://cors-proxy.fringe.zone/https://api.takecare.ltd/api/v1/web-orders', payload);
-            console.log("Order submitted successfully:", response.data);
-            dispatch(removeCart())
+            setLoading(true);
+            const response = await fetch('https://api.takecare.ltd/api/v1/web-orders', {
+                method: 'POST', // Specifies the method
+                headers: {
+                    'Content-Type': 'application/json',  // Define content type as JSON
+                    'Accept': 'application/json',         // Define the accepted response type
+                },
+                body: JSON.stringify(payload), // Stringify the payload object before sending
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log("Order submitted successfully:", data);
+
+            dispatch(removeCart());
             setFirstName("");
             setLastName("");
             setPhone("");
@@ -97,14 +112,14 @@ export default function Checkout() {
             setCity("");
             setState("");
             setPostcode("");
+
             toast.success("Order placed successfully! Our team will contact you.", {
-                autoClose: 5000, // Increase the time to 5 seconds
+                autoClose: 5000, // Display the message for 5 seconds
             });
         } catch (error) {
             toast.error("We couldn't place your order");
             console.error("Error submitting the order:", error);
-        }
-        finally {
+        } finally {
             setLoading(false);
         }
     };
