@@ -40,6 +40,7 @@ export default function ShopByCategory({ params }) {
                     }
                     if (!storedCategoryId) {
                         localStorage.setItem("category_id", id);
+
                     }
                 } else {
                     // If the service_type does not match, prompt the user to clear the cart
@@ -167,10 +168,9 @@ export default function ShopByCategory({ params }) {
                                                             }}>
                                                                 {service.description}
                                                             </p>
-                                                            {/* Conditionally render price only if it's greater than 0 */}
-                                                            {service.price > 0 && (
-                                                                <p className="card-text"
-                                                                   style={{fontWeight: 'bold', fontSize: '12px'}}>
+                                                            {/* Conditionally render price only if it's greater than 0 and the service type is not 'long' */}
+                                                            {service.price > 0 && categoryData?.service_type !== 'long' && (
+                                                                <p className="card-text" style={{ fontWeight: 'bold', fontSize: '12px' }}>
                                                                     Price: {service.price} BDT
                                                                 </p>
                                                             )}

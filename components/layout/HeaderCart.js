@@ -49,10 +49,11 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                                                     <Link href="/shop-details">{item.service_name}</Link>
                                                 </span>
                                                 <div className="tpcart__cart-price">
-                                                    <span className="quantity">{item?.qty} x </span>
+                                                    <span className="quantity">Quantity {item?.qty}  </span>
                                                     {/* Updated price field */}
-                                                    <span className="new-price">BDT {item?.price}</span>
-                                                </div>
+                                                    {typeof window !== 'undefined' && localStorage.getItem('service_type') !== 'long' && (
+                                                        <span className="new-price">x BDT {item?.price}</span>
+                                                    )}                                              </div>
                                             </div>
                                         </div>
                                     </li>
@@ -60,10 +61,12 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                             </ul>
                         </div>
                         <div className="tpcart__checkout">
-                            <div className="tpcart__total-price d-flex justify-content-between align-items-center">
-                                <span> Subtotal:</span>
-                                <span className="heilight-price">BDT {total.toFixed(2)}</span>
-                            </div>
+                            {typeof window !== 'undefined' && localStorage.getItem('service_type') !== 'long' && (
+                                <div className="tpcart__total-price d-flex justify-content-between align-items-center">
+                                    <span>Subtotal:</span>
+                                    <span className="heilight-price">BDT {total.toFixed(2)}</span>
+                                </div>
+                            )}
                             <div className="tpcart__checkout-btn">
                                 <Link className="tpcart-btn mb-10" href="/cart">View Cart</Link>
                                 {serviceType==="long" ? (

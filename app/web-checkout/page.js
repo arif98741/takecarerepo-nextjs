@@ -88,9 +88,10 @@ export default function Checkout() {
             const response = await fetch('https://api.takecare.ltd/api/v1/web-orders', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json', // Ensure the request is JSON
+                    'Accept': 'application/json' // Optionally set the Accept header
                 },
-                body: JSON.stringify(payload),
+                body: JSON.stringify(payload), // Convert the payload to JSON
             });
 
             if (!response.ok) {

@@ -50,6 +50,13 @@ export const shopSlice = createSlice({
 
             // Clear the cart from local storage
             localStorage.removeItem("local-cart");
+            if (localStorage.getItem("service_type")) {
+                localStorage.removeItem("service_type");
+            }
+
+            if (localStorage.getItem("category_id")) {
+                localStorage.removeItem("category_id");
+            }
         }
     },
 });
