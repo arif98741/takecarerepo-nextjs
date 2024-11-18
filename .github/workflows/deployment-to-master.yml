@@ -20,9 +20,9 @@ jobs:
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
             cd /var/www/html/take-care-front
-            nvm install 18
-            nvm use 18
+            nvm install 22.9.0
+            nvm use 22.9.0
             npm install -g pm2
-            git pull origin master
+            git pull
             npm run build
             pm2 restart 0
