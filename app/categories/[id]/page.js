@@ -62,7 +62,7 @@ export default function ShopByCategory({ params }) {
             } else {
                 // If the category does not match, prompt the user to clear the cart
                 const confirmClear = window.confirm(
-                    `You are trying to add an item from a different category. Would you like to clear the cart and add this item instead?`
+                    `You were trying to add an item from a different category. Would you like to switch to new category?`
                 );
 
                 if (confirmClear) {
