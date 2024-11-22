@@ -1,16 +1,17 @@
 .custom-row {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-wrap: wrap;  /* Allow wrapping of items to next line */
+    gap: 20px; /* Space between items */
 }
 
 .tpcategory {
-    flex: 0 0 calc(25% - 20px); /* 25% width minus some margin */
+    flex: 0 0 calc(25% - 20px); /* 25% width minus the gap for 4 categories per row */
     margin-bottom: 20px; /* Adjust the spacing between items */
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better visibility */
     padding: 10px; /* Optional: padding for content */
     border: 1px solid #e0e0e0; /* Optional: border around the category */
     border-radius: 5px; /* Optional: rounded corners */
+    box-sizing: border-box; /* Ensure padding/border doesn't affect width */
 }
 
 .tpcategory__icon {
@@ -19,4 +20,16 @@
 
 .tpcategory__title {
     text-align: center; /* Center the title */
+}
+
+@media (max-width: 768px) {
+    .tpcategory {
+        flex: 0 0 calc(50% - 20px); /* 2 categories per row for medium screens (tablets and smaller) */
+    }
+}
+
+@media (max-width: 480px) {
+    .tpcategory {
+        flex: 0 0 calc(50% - 20px); /* 2 categories per row for small mobile screens */
+    }
 }
