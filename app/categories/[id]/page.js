@@ -84,7 +84,15 @@ export default function ShopByCategory({ params }) {
 
             if (result.success) {
                 setCategoryData(result.data);
-                document.title = `Take Care - Healthcare at Door Step`;
+
+                // Dynamically update the document title
+                document.title = 'Take Care - Healthcare at Door Step';
+
+                // Dynamically add or update the favicon
+                const favicon = document.querySelector("link[rel='icon']") || document.createElement("link");
+                favicon.rel = "icon";
+                favicon.href = "/assets/img/logo/favicon.png"; // Update this path if necessary
+                document.head.appendChild(favicon);
             } else {
                 setError('Failed to fetch category data');
             }
