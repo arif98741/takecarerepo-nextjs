@@ -22,9 +22,7 @@ export default function HeaderTabSticky({ scroll, isMobileMenu, handleMobileMenu
                                 <div className="header-search-bar">
                                     <form action="#">
                                         <div className="search-info p-relative">
-                                            <button className="header-search-icon"><i className="fal fa-search" /></button>
-                                            <input type="text" placeholder="Search products..." />
-                                        </div>
+                                         </div>
                                     </form>
                                 </div>
                                 <div className="header-meta__social d-flex align-items-center ml-25">
@@ -32,11 +30,6 @@ export default function HeaderTabSticky({ scroll, isMobileMenu, handleMobileMenu
                                         <i className="fal fa-shopping-cart" />
                                         <CartShow />
                                     </button>
-                                    <Link href="/sign-in"><i className="fal fa-user" /></Link>
-                                    <Link href="/wishlist" className="header-cart p-relative tp-cart-toggle">
-                                        <i className="fal fa-heart" />
-                                        <WishListShow />
-                                    </Link>
                                 </div>
                             </div>
                         </div>
