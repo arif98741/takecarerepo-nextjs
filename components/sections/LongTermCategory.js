@@ -72,6 +72,7 @@ export default function LongTermCategory() {
                                             src={`https://api.takecare.ltd/${category?.service_image}`}
                                             alt={category.category_name}
                                             className="fn__svg"
+                                            loading="lazy"
                                             style={{ height: '40px', width: '45px' }}
                                         />
                                     </div>

@@ -117,7 +117,7 @@ export default function ShopByCategory({ params }) {
                                 <div
                                     key={service.id}
                                     className="col-6 col-md-4 col-lg-3 mb-3"
-                                    style={{display: 'flex', justifyContent: 'center'}} // Center align for consistency
+                                    style={{ display: 'flex', justifyContent: 'center' }} // Center align for consistency
                                 >
                                     <div className="card" style={{
                                         maxWidth: '250px',
@@ -131,13 +131,14 @@ export default function ShopByCategory({ params }) {
                                             src={`https://api.takecare.ltd/${service.service_image_thumbnail}`}
                                             className="card-img-top"
                                             alt={service.service_name}
+                                            loading="lazy" // Lazy load added here
                                             style={{
                                                 width: '100%',
                                                 maxHeight: '150px',
                                                 objectFit: 'contain'
                                             }}
                                         />
-                                        <div className="card-body" style={{padding: '10px', flexGrow: '1'}}>
+                                        <div className="card-body" style={{ padding: '10px', flexGrow: '1' }}>
                                             <h6 className="card-title" style={{
                                                 fontSize: '14px',
                                                 textAlign: 'center'
@@ -155,7 +156,7 @@ export default function ShopByCategory({ params }) {
                                                 {service.description}
                                             </p>
                                             {service.price > 0 && categoryData?.service_type !== 'long' && (
-                                                <p className="card-text" style={{fontWeight: 'bold', fontSize: '12px'}}>
+                                                <p className="card-text" style={{ fontWeight: 'bold', fontSize: '12px' }}>
                                                     Price: {service.price} BDT
                                                 </p>
                                             )}
