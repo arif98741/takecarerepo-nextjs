@@ -3,6 +3,13 @@ import Layout from "@/components/layout/Layout";
 import { useEffect, useState } from "react";
 import { addCart, removeCart } from "@/features/shopSlice";
 import { useDispatch } from "react-redux";
+export const metadata = {
+    title: 'Take Care - Healthcare at Door Step',
+    description: 'Healthcare at Door Step',
+    icons: {
+        icon: '/assets/img/logo/favicon.png',  // Path to your favicon
+    },
+};
 
 export default function ShopByCategory({ params }) {
     const [activeIndex, setActiveIndex] = useState(2);
