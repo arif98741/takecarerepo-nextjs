@@ -73,7 +73,7 @@ export default function LongTermCategory() {
                                             alt={category.category_name}
                                             className="fn__svg"
                                             loading="lazy"
-                                            style={{ height: '40px', width: '45px' }}
+                                            style={{ height: '70px', width: '75px' }}
                                         />
                                     </div>
                                     <div className="tpcategory__content">

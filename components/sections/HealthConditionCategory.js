@@ -73,7 +73,7 @@ export default function HealthConditionCategory() {
                                             alt={category.category_name}
                                             className="fn__svg"
                                             loading="lazy"
-                                            style={{ height: '50px', width: '70px' }}
+                                            style={{ height: '70px', width: '70px' }}
                                         />
                                     </div>
                                     <div className="tpcategory__content">
