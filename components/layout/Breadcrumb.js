@@ -8,17 +8,16 @@ export default function Breadcrumb({ breadcrumbTitle }) {
                     <div className="row align-items-center">
                         <div className="col-xl-7 col-lg-12 col-md-12 col-12">
                             <div className="tp-breadcrumb">
-                                <div className="tp-breadcrumb__link mb-10">
+                                <div className="tp-breadcrumb__link mb-10" style={{ fontSize: "14px" }}>
                                     <span className="breadcrumb-item-active"><Link href="/">Home</Link></span>
                                     <span>{breadcrumbTitle}</span>
                                 </div>
-                                <h2 className="tp-breadcrumb__title">{breadcrumbTitle}</h2>
+                                <h2 className="tp-breadcrumb__title" style={{ fontSize: "25px" }}>{breadcrumbTitle}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-
         </>
     )
 }
