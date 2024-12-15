@@ -62,7 +62,7 @@ export default function Product1() {
 
     return (
         <>
-            <section className="product-area pt-95 pb-70">
+            <section className="product-area pt-95 pb-45">
                 <div className="container">
                     <div className="row">
                         <div className="col-md-6 col-12">

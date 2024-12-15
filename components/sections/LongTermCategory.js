@@ -51,7 +51,7 @@ export default function LongTermCategory() {
 
     return (
         <>
-            <section className="category-area pt-70">
+            <section className="category-area pt-45">
                 <div className="container">
                     <div className="row">
                         <div className="col-md-12">

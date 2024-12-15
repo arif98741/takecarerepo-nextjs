@@ -51,7 +51,7 @@ export default function HealthConditionCategory() {
 
     return (
         <>
-            <section className="category-area pt-70">
+            <section className="category-area pt-40">
                 <div className="container">
                     <div className="row">
                         <div className="col-md-12">
