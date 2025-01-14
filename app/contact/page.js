@@ -85,7 +85,8 @@ export default function Contact() {
                                             <h4 className="tpshop__title mb-25">Get In Touch</h4>
                                             <div className="tpshop__info">
                                                 <ul>
-                                                    <li><i className="fal fa-map-marker-alt" /> <Link href="#">Plot: 556, Road: 09, Baitul Aman Housing Society, Dhaka 1207, Bangladesh</Link></li>
+                                                    <li><i className="fal fa-map-marker-alt" /> <Link href="#">Head Office: House 22, Road 113A,
+                                                        Gulshan-2, Dhaka-1212, Bangladesh</Link></li>
                                                     <li>
                                                         <i className="fal fa-phone" />
                                                         <a href="tel:+8801827370397">+8801827370397</a></li>
@@ -93,7 +94,7 @@ export default function Contact() {
                                             </div>
                                         </div>
                                         <div className="tpcontact__support">
-                                            <Link target="_blank" href="https://maps.app.goo.gl/68Y2rp5DHxSM5PdaA">Get Direction <i className="fal fa-map-marker-alt" /></Link>
+                                            <Link target="_blank" href="https://maps.app.goo.gl/6uask89usw4kynxu9">Get Direction <i className="fal fa-map-marker-alt" /></Link>
                                         </div>
                                     </div>
                                 </div>
