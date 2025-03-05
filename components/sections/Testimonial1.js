@@ -52,9 +52,16 @@ export default function Testimonial1() {
         <section className="testimonial-area pt-65 pb-50">
             <div className="container">
                 <div className="row">
+<<<<<<< HEAD
                     <div className="tpsection mb-30 text-center">
                         <h4 className="tpsection__title">User <span> Feedbacks <img
                             src="/assets/img/icon/title-shape-01.jpg" alt="" /></span></h4>
+=======
+                    <div className="col-lg-6 col-md-6">
+                        <div className="tpsection mb-35">
+                            <h4 className="tpsection__title">User Feedbacks</h4>
+                        </div>
+>>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
                     </div>
                     <div className="col-lg-6 col-md-6">
                         <div className="tptestiarrow d-flex align-items-center justify-content-end">

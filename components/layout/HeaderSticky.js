@@ -1,6 +1,11 @@
 'use client'
 import Link from "next/link"
 import CartShow from "../elements/CartShow"
+<<<<<<< HEAD
+=======
+import WishListShow from "../elements/WishListShow"
+
+>>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
 export default function HeaderSticky({ scroll, isCartSidebar, handleCartSidebar }) {
     return (
         <>
@@ -24,12 +29,15 @@ export default function HeaderSticky({ scroll, isCartSidebar, handleCartSidebar 
                                         >
                                             <a href="tel:+8801827370397">📞 +8801827370397</a>
                                         </li>
+<<<<<<< HEAD
                                         <li>
                                             <Link href="/sign-in" className="btn btn-outline-primary p-2" style={{ borderColor: "#f5314e", color: "#f5314e", transition: "0.3s" }}
                                                 onMouseEnter={(e) => { e.target.style.backgroundColor = "#f5314e"; e.target.style.color = "white"; }}
                                                 onMouseLeave={(e) => { e.target.style.backgroundColor = "transparent"; e.target.style.color = "#f5314e"; }}>Log In</Link>
                                         </li>
                                         <li><Link href="/sign-up" className="btn p-2" style={{ backgroundColor: "#f5314e", color: "white", marginLeft: "10px" }}>Sign Up</Link></li>
+=======
+>>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
                                     </ul>
                                 </nav>
                             </div>
