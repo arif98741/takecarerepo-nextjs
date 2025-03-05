@@ -1,0 +1,91 @@
+.custom-row {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping of items to next line */
+    gap: 20px; /* Space between items */
+    justify-content: center; /* Center items */
+}
+
+.tpcategory {
+    flex: 0 0 calc(25% - 20px); /* 4 cards per row on large screens */
+    margin-bottom: 20px; /* Adjust spacing */
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px; /* Rounded corners */
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    overflow: hidden; /* Prevent content overflow */
+    position: relative;
+}
+
+    /* Hover effect: Scale up & fade in details */
+    .tpcategory:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+.tpcategory__icon {
+    text-align: center; /* Center the icon */
+}
+
+    .tpcategory__icon img {
+        width: 70px;
+        height: 70px;
+        transition: transform 0.3s ease;
+    }
+
+/* Animate image on hover */
+.tpcategory:hover .tpcategory__icon img {
+    transform: scale(1.1);
+}
+
+.btn-show {
+    border: none;
+}
+
+.btn-show:hover {
+    color: #f5314e;
+}
+
+/* Ensure title is always visible */
+.tpcategory__content {
+    text-align: center;
+    margin-top: 10px;
+    opacity: 1; /* Changed from 0 to 1 */
+    transition: color 0.5s ease-in-out;
+}
+
+/* Category title styling */
+.tpcategory__title {
+    color: black;
+    font-weight: 600;
+    transition: color 0.5s ease-in-out;
+}
+
+/* Hover: Change color to match 'Care' */
+.tpcategory:hover .tpcategory__title {
+    color: #f5314e; /* Adjust this to match 'Care' text color */
+}
+
+/* Responsive styles */
+@media (min-width: 768px) {
+    .tpcategory {
+        flex: 0 0 calc(25% - 20px); /* 4 cards per row for tablets */
+    }
+    .container {
+        padding-left: 130px;
+        padding-right: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tpcategory {
+        flex: 0 0 calc(50% - 20px); /* 2 cards per row for mobile */
+    }
+}
+
+/* Smooth scrolling for Show More / Show Less */
+html {
+    scroll-behavior: smooth;
+}
