@@ -19,7 +19,6 @@ export default function Home() {
     return (
         <>
             <Layout headerStyle={1} footerStyle={1}>
-<<<<<<< HEAD
                 <div className="">
                     <Slider1/>
                     <HealthConditionCategory/>
@@ -30,16 +29,6 @@ export default function Home() {
                     {/*<DealProduct1/>*/}
                     {/*<Shop/>*/}
                 </div>
-=======
-                <Slider1/>
-                <HealthConditionCategory/>
-                <LongTermCategory/>
-                <Product1/>
-                <Testimonial1 />
-
-                {/*<DealProduct1/>*/}
-                {/*<Shop/>*/}
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
             </Layout>
         </>
     )

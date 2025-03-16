@@ -128,7 +128,3 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
-<<<<<<< HEAD
-.vs
-=======
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d

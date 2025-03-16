@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-﻿'use client'
-=======
 'use client'
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
 import Link from 'next/link'
 import { useState } from 'react'
 export default function MobileMenu() {
@@ -33,11 +29,6 @@ export default function MobileMenu() {
                     <nav className="mean-nav">
                         <ul>
                             <li><Link href="/">Home</Link></li>
-<<<<<<< HEAD
-                            <li className="mean-last"><Link href="/contact">Contact</Link></li>
-                            <li><Link href="/sign-in">Login</Link></li>
-                            <li><Link href="/sign-up">Signup</Link></li>
-=======
 
                             {/*<li className="has-dropdown">*/}
                             {/*    <Link href="/">Home</Link>*/}
@@ -98,7 +89,8 @@ export default function MobileMenu() {
                             {/*    </ul>*/}
                             {/*    <Link className="mean-expand" onClick={() => handleClick(4)} href="#" style={{ fontSize: 18 }}><i className="fal fa-plus" /></Link></li>*/}
                             <li className="mean-last"><Link href="/contact">Contact</Link></li>
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
+                            <li><Link href="/sign-in" className="btn btn-outline-primary login-btn">Log In</Link></li>
+                            <li><Link href="/sign-up" className="btn signup-btn">Sign Up</Link></li>
                         </ul>
                     </nav>
                 </div>

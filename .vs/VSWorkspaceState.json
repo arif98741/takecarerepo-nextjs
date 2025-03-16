@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\app",
+    "\\components",
+    "\\components\\layout",
+    "\\components\\layout\\footer",
+    "\\components\\sections",
+    "\\components\\sign-up",
+    "\\public",
+    "\\public\\assets",
+    "\\public\\assets\\css"
+  ],
+  "SelectedNode": "\\components\\sections\\Product1.js",
+  "PreviewInSolutionExplorer": false
+}

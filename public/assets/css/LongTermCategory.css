@@ -1,6 +1,5 @@
 .custom-row {
     display: flex;
-<<<<<<< HEAD
     flex-wrap: wrap; /* Allow wrapping of items to next line */
     gap: 20px; /* Space between items */
     justify-content: center; /* Center items */
@@ -26,27 +25,10 @@
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     }
 
-=======
-    flex-wrap: wrap;  /* Allow wrapping of items to next line */
-    gap: 20px; /* Space between items */
-}
-
-.tpcategory {
-    flex: 0 0 calc(25% - 20px); /* 25% width minus the gap for 4 categories per row */
-    margin-bottom: 20px; /* Adjust the spacing between items */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better visibility */
-    padding: 10px; /* Optional: padding for content */
-    border: 1px solid #e0e0e0; /* Optional: border around the category */
-    border-radius: 5px; /* Optional: rounded corners */
-    box-sizing: border-box; /* Ensure padding/border doesn't affect width */
-}
-
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
 .tpcategory__icon {
     text-align: center; /* Center the icon */
 }
 
-<<<<<<< HEAD
     .tpcategory__icon img {
         width: 70px;
         height: 70px;
@@ -95,19 +77,10 @@
         padding-left: 130px;
         padding-right: 130px;
     }
-=======
-.tpcategory__title {
-    text-align: center; /* Center the title */
-}
-
-.container .tpcategory {
-    position: static; /* Or any other value you need (e.g., absolute, fixed, etc.) */
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
 }
 
 @media (max-width: 768px) {
     .tpcategory {
-<<<<<<< HEAD
         flex: 0 0 calc(50% - 20px); /* 2 cards per row for mobile */
     }
 }
@@ -116,14 +89,24 @@
 html {
     scroll-behavior: smooth;
 }
-=======
-        flex: 0 0 calc(50% - 20px); /* 2 categories per row for medium screens (tablets and smaller) */
-    }
+
+.login-btn {
+    border-color: #f5314e;
+    color: #f5314e;
 }
 
-@media (max-width: 480px) {
-    .tpcategory {
-        flex: 0 0 calc(50% - 20px); /* 2 categories per row for small mobile screens */
+    .login-btn:hover {
+        background-color: #f5314e;
+        color: black;
+        transition: 0.3s;
     }
+
+.signup-btn {
+    background-color: #f5314e;
 }
->>>>>>> c8ae9bfeca0c4c17acd859b529b5f54f62cb050d
+
+    .signup-btn:hover {
+        background-color: white;
+        color: #f5314e;
+        transition: 0.3s;
+    }

@@ -1,0 +1,206 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Projects\\takeare\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\sections\\Product1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\sections\\Product1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\public\\assets\\css\\product1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\assets\\css\\product1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\public\\assets\\css\\LongTermCategory.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\assets\\css\\LongTermCategory.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\sections\\HealthConditionCategory.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\sections\\HealthConditionCategory.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\sections\\LongTermCategory.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\sections\\LongTermCategory.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\app\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:app\\page.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\layout\\footer\\Footer1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\layout\\footer\\Footer1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\layout\\header\\Header1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\layout\\header\\Header1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\layout\\HeaderSticky.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\layout\\HeaderSticky.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\layout\\MobileMenu.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\layout\\MobileMenu.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Projects\\takeare\\components\\layout\\Layout.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:components\\layout\\Layout.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LongTermCategory.css",
+              "DocumentMoniker": "E:\\Projects\\takeare\\public\\assets\\css\\LongTermCategory.css",
+              "RelativeDocumentMoniker": "public\\assets\\css\\LongTermCategory.css",
+              "ToolTip": "E:\\Projects\\takeare\\public\\assets\\css\\LongTermCategory.css",
+              "RelativeToolTip": "public\\assets\\css\\LongTermCategory.css",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-03-06T03:25:31.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LongTermCategory.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\sections\\LongTermCategory.js",
+              "RelativeDocumentMoniker": "components\\sections\\LongTermCategory.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\sections\\LongTermCategory.js",
+              "RelativeToolTip": "components\\sections\\LongTermCategory.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-06T03:22:24.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HealthConditionCategory.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\sections\\HealthConditionCategory.js",
+              "RelativeDocumentMoniker": "components\\sections\\HealthConditionCategory.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\sections\\HealthConditionCategory.js",
+              "RelativeToolTip": "components\\sections\\HealthConditionCategory.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-06T03:20:11.2Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Footer1.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\layout\\footer\\Footer1.js",
+              "RelativeDocumentMoniker": "components\\layout\\footer\\Footer1.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\layout\\footer\\Footer1.js",
+              "RelativeToolTip": "components\\layout\\footer\\Footer1.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-06T03:17:29.981Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HeaderSticky.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\layout\\HeaderSticky.js",
+              "RelativeDocumentMoniker": "components\\layout\\HeaderSticky.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\layout\\HeaderSticky.js",
+              "RelativeToolTip": "components\\layout\\HeaderSticky.js",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwBsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T09:39:24.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Header1.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\layout\\header\\Header1.js",
+              "RelativeDocumentMoniker": "components\\layout\\header\\Header1.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\layout\\header\\Header1.js",
+              "RelativeToolTip": "components\\layout\\header\\Header1.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T09:09:09.869Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MobileMenu.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\layout\\MobileMenu.js",
+              "RelativeDocumentMoniker": "components\\layout\\MobileMenu.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\layout\\MobileMenu.js",
+              "RelativeToolTip": "components\\layout\\MobileMenu.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T08:58:58.186Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "product1.css",
+              "DocumentMoniker": "E:\\Projects\\takeare\\public\\assets\\css\\product1.css",
+              "RelativeDocumentMoniker": "public\\assets\\css\\product1.css",
+              "ToolTip": "E:\\Projects\\takeare\\public\\assets\\css\\product1.css",
+              "RelativeToolTip": "public\\assets\\css\\product1.css",
+              "ViewState": "AgIAANcAAAAAAAAAAAAmwC4BAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-03-05T03:43:49.711Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Product1.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\sections\\Product1.js",
+              "RelativeDocumentMoniker": "components\\sections\\Product1.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\sections\\Product1.js",
+              "RelativeToolTip": "components\\sections\\Product1.js",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAuwAMAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T03:42:41.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Layout.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\components\\layout\\Layout.js",
+              "RelativeDocumentMoniker": "components\\layout\\Layout.js",
+              "ToolTip": "E:\\Projects\\takeare\\components\\layout\\Layout.js",
+              "RelativeToolTip": "components\\layout\\Layout.js",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T08:56:10.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "page.js",
+              "DocumentMoniker": "E:\\Projects\\takeare\\app\\page.js",
+              "RelativeDocumentMoniker": "app\\page.js",
+              "ToolTip": "E:\\Projects\\takeare\\app\\page.js",
+              "RelativeToolTip": "app\\page.js",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-05T03:41:52.834Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
