@@ -332,6 +332,7 @@ export default function Checkout() {
                                                     <div className="checkout-form-list">
                                                         <label>Town / City <span className="required">*</span></label>
                                                         <input
+                                                            required
                                                             type="text"
                                                             placeholder="Town / City"
                                                             value={city}
@@ -344,6 +345,7 @@ export default function Checkout() {
                                                         <label>State / County <span
                                                             className="required">*</span></label>
                                                         <input
+                                                            required
                                                             type="text"
                                                             value={state}
                                                             onChange={(e) => setState(e.target.value)}
@@ -355,6 +357,7 @@ export default function Checkout() {
                                                         <label>Postcode / Zip <span
                                                             className="required">*</span></label>
                                                         <input
+                                                            required
                                                             type="text"
                                                             placeholder="Postcode / Zip"
                                                             value={postcode}
@@ -366,6 +369,7 @@ export default function Checkout() {
                                                     <div className="checkout-form-list">
                                                         <label>Email Address <span className="required">*</span></label>
                                                         <input
+                                                            required
                                                             type="email"
                                                             value={email}
                                                             onChange={(e) => setEmail(e.target.value)}
@@ -376,6 +380,7 @@ export default function Checkout() {
                                                     <div className="checkout-form-list">
                                                         <label>Phone <span className="required">*</span></label>
                                                         <input
+                                                            required
                                                             type="text"
                                                             value={phone}
                                                             onChange={(e) => setPhone(e.target.value)}
