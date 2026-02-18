@@ -1,18 +1,23 @@
 'use client'
-import { addQty, deleteCart } from "@/features/shopSlice"
+import { useState, useEffect } from "react"
+import { deleteCart } from "@/features/shopSlice"
 import Link from "next/link"
 import { useDispatch, useSelector } from "react-redux"
 
 export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
     const { cart } = useSelector((state) => state.shop) || {}
+    const [serviceType, setServiceType] = useState(null)
 
     const dispatch = useDispatch()
+
+    useEffect(() => {
+        setServiceType(localStorage.getItem('service_type'))
+    }, [])
 
     // Delete cart item handler
     const deleteCartHandler = (id) => {
         dispatch(deleteCart(id))
     }
-    const serviceType = typeof window !== 'undefined' ? localStorage.getItem('service_type') : null;
 
 
     // Subtotal and quantity handler
@@ -38,7 +43,7 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                                         <div className="tpcart__item">
                                             <div className="tpcart__img">
                                                 {/* Updated image path */}
-                                                <img src={`https://api.takecare.ltd/${item.service_image_thumbnail}`} alt={item.service_name} />
+                                                <img src={`${process.env.NEXT_PUBLIC_API_URL}/${item.service_image_thumbnail}`} alt={item.service_name} />
                                                 <div className="tpcart__del" onClick={() => deleteCartHandler(item?.id)}>
                                                     <Link href="#"><i className="far fa-times-circle" /></Link>
                                                 </div>
@@ -51,7 +56,7 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                                                 <div className="tpcart__cart-price">
                                                     <span className="quantity">Quantity {item?.qty}  </span>
                                                     {/* Updated price field */}
-                                                    {typeof window !== 'undefined' && localStorage.getItem('service_type') !== 'long' && (
+                                                    {serviceType !== 'long' && (
                                                         <span className="new-price">x BDT {item?.price}</span>
                                                     )}                                              </div>
                                             </div>
@@ -61,7 +66,7 @@ export default function HeaderCart({ isCartSidebar, handleCartSidebar }) {
                             </ul>
                         </div>
                         <div className="tpcart__checkout">
-                            {typeof window !== 'undefined' && localStorage.getItem('service_type') !== 'long' && (
+                            {serviceType !== 'long' && (
                                 <div className="tpcart__total-price d-flex justify-content-between align-items-center">
                                     <span>Subtotal:</span>
                                     <span className="heilight-price">BDT {total.toFixed(2)}</span>

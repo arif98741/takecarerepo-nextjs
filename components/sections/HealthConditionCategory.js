@@ -11,7 +11,7 @@ export default function HealthConditionCategory() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch("https://api.takecare.ltd/api/v1/categories-by-type?service_type=long");
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/categories-by-type?service_type=long`);
                 const data = await response.json();
                 setCategories(data.data);
             } catch (error) {
@@ -44,7 +44,7 @@ export default function HealthConditionCategory() {
                             >
                                 <div className="tpcategory__icon">
                                     <img
-                                        src={`https://api.takecare.ltd/${category?.service_image}`}
+                                        src={`${process.env.NEXT_PUBLIC_API_URL}/${category?.service_image}`}
                                         alt={category.category_name}
                                         loading="lazy"
                                     />

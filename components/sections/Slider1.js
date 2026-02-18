@@ -63,7 +63,7 @@ export default function Slider1() {
     useEffect(() => {
         const fetchSliders = async () => {
             try {
-                const response = await fetch('https://api.takecare.ltd/api/v1/app-sliders');
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/app-sliders`);
                 const data = await response.json();
                 setSliders(data.data); // Assuming the API returns an array of sliders
             } catch (error) {
@@ -96,7 +96,7 @@ export default function Slider1() {
                                                         </div>
                                                         <div className="tp-slide-item__img">
                                                             <img
-                                                                src={`https://api.takecare.ltd/${slider?.slider_image}`}
+                                                                src={`${process.env.NEXT_PUBLIC_API_URL}/${slider?.slider_image}`}
                                                                 alt="Slider Image"
                                                                 style={{
                                                                     width: '100%',

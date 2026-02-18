@@ -79,7 +79,7 @@ export default function ShopByCategory({ params }) {
 
     const fetchCategoryData = async (categoryId) => {
         try {
-            const response = await fetch(`https://api.takecare.ltd/api/v1/categories/${categoryId}`);
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/categories/${categoryId}`);
             const result = await response.json();
 
             if (result.success) {
@@ -128,7 +128,7 @@ export default function ShopByCategory({ params }) {
                                         position: 'relative'
                                     }}>
                                         <img
-                                            src={`https://api.takecare.ltd/${service.service_image_thumbnail}`}
+                                            src={`${process.env.NEXT_PUBLIC_API_URL}/${service.service_image_thumbnail}`}
                                             className="card-img-top"
                                             alt={service.service_name}
                                             loading="lazy" // Lazy load added here

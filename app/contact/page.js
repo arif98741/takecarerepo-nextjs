@@ -33,7 +33,7 @@ export default function Contact() {
         setLoading(true); // Set loading state to true on submit
 
         try {
-            const response = await fetch("https://cors-proxy.fringe.zone/https://api.takecare.ltd/api/v1/contacts", {
+            const response = await fetch(`https://cors-proxy.fringe.zone/${process.env.NEXT_PUBLIC_API_URL}/api/v1/contacts`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

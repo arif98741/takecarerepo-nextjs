@@ -85,7 +85,7 @@ export default function Checkout() {
         console.log(payload)
         try {
             setLoading(true);
-            const response = await fetch('https://api.takecare.ltd/api/v1/web-orders', {
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/web-orders`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json', // Ensure the request is JSON

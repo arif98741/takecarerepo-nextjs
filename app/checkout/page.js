@@ -62,7 +62,7 @@ export default function Checkout() {
 
         console.log(payload)
         try {
-            const response = await axios.post('https://corsproxy.io/?https://api.takecare.ltd/api/v1/web-orders', payload);
+            const response = await axios.post(`https://corsproxy.io/?${process.env.NEXT_PUBLIC_API_URL}/api/v1/web-orders`, payload);
             console.log("Order submitted successfully:", response.data);
             dispatch(removeCart())
             setFirstName("");

@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from "react"
-import InputRange from "react-input-range"
+import Slider from "rc-slider"
+import "rc-slider/assets/index.css"
 import { useDispatch, useSelector } from "react-redux"
 import { addprice } from "../../features/filterSlice"
 
@@ -15,8 +16,8 @@ const PriceRangeSlider = () => {
     const dispatch = useDispatch()
 
     // price handler
-    const handleOnChange = ({ min, max }) => {
-        dispatch(addprice({ min, max }))
+    const handleOnChange = (value) => {
+        dispatch(addprice({ min: value[0], max: value[1] }))
     }
 
     useEffect(() => {
@@ -28,12 +29,12 @@ const PriceRangeSlider = () => {
 
     return (
         <div className="range-slider-one">
-            <InputRange
-                formatLabel={(value) => ``}
-                minValue={0}
-                maxValue={100}
-                value={{ min: price.min, max: price.max }}
-                onChange={(value) => handleOnChange(value)}
+            <Slider
+                range
+                min={0}
+                max={100}
+                value={[price.min, price.max]}
+                onChange={handleOnChange}
             />
 
             <div className="input-outer">

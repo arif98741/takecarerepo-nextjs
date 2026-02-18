@@ -29,7 +29,7 @@ export default function Product1() {
 
     const fetchExpertises = async () => {
         try {
-            const response = await fetch('https://api.takecare.ltd/api/v1/expertises');
+            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/expertises`);
             const data = await response.json();
             if (data.success) {
                 const filtered = data.data.filter(expertise => expertise.users?.length > 0);

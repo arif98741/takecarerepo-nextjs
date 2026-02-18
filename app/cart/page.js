@@ -47,7 +47,7 @@ export default function Cart() {
                                                 <tr key={item.id}>
                                                     <td className="product-thumbnail">
                                                         <img
-                                                            src={`https://api.takecare.ltd/${item.service_image_thumbnail}`}
+                                                            src={`${process.env.NEXT_PUBLIC_API_URL}/${item.service_image_thumbnail}`}
                                                             alt={item.service_name} style={{width: '100px'}}/>
 
                                                     </td>
