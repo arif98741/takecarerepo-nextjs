@@ -1,4 +1,5 @@
 'use client'
+export const runtime = 'edge'
 import Layout from "@/components/layout/Layout";
 import { useEffect, useState } from "react";
 import { addCart, removeCart } from "@/features/shopSlice";

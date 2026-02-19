@@ -1,4 +1,5 @@
 'use client'
+export const runtime = 'edge'
 import Layout from "@/components/layout/Layout"
 import data from "@/util/blog.json"
 import Link from "next/link"
